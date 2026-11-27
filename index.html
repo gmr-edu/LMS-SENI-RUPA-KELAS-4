@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gesit Muji Rahayu LMS — Seni Rupa Kelas 4 SD</title>
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js untuk Media Peraga 3D & Hero Cube -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Font Awesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#050B18',
+              900: '#0A1329',
+              850: '#0F1C3A',
+              800: '#15254B',
+            },
+            accent: {
+              orange: '#FF6B2C',
+              amber: '#FFB800',
+              teal: '#10B981',
+              cyan: '#06B6D4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #050B18;
+      color: #F1F5F9;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(6, 182, 212, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(255, 107, 44, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.10) 0%, transparent 45%);
+      background-attachment: fixed;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-panel {
+      background: rgba(15, 28, 58, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(21, 37, 75, 0.72), rgba(10, 19, 41, 0.85));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 14px 30px -10px rgba(6, 182, 212, 0.25);
+    }
+
+    /* Animated 3D CSS Cube for Login */
+    .scene-3d {
+      width: 110px;
+      height: 110px;
+      perspective: 600px;
+    }
+    .cube-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotateCube 12s infinite linear;
+    }
+    .cube-face {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.15);
+      backface-visibility: visible;
+    }
+    .face-front  { transform: rotateY(  0deg) translateZ(55px); background: linear-gradient(135deg, rgba(255,107,44,0.88), rgba(255,184,0,0.85)); }
+    .face-back   { transform: rotateY(180deg) translateZ(55px); background: linear-gradient(135deg, rgba(6,182,212,0.88), rgba(16,185,129,0.85)); }
+    .face-right  { transform: rotateY( 90deg) translateZ(55px); background: linear-gradient(135deg, rgba(16,185,129,0.88), rgba(6,182,212,0.85)); }
+    .face-left   { transform: rotateY(-90deg) translateZ(55px); background: linear-gradient(135deg, rgba(255,184,0,0.88), rgba(255,107,44,0.85)); }
+    .face-top    { transform: rotateX( 90deg) translateZ(55px); background: linear-gradient(135deg, rgba(59,130,246,0.88), rgba(6,182,212,0.85)); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(55px); background: linear-gradient(135deg, rgba(236,72,153,0.88), rgba(255,107,44,0.85)); }
+
+    @keyframes rotateCube {
+      0% { transform: rotateX(-18deg) rotateY(0deg); }
+      100% { transform: rotateX(-18deg) rotateY(360deg); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A1329;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E3A6E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06B6D4;
+    }
+
+    /* Print Styles for Laporan */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .glass-panel, .glass-card {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-accent-cyan selection:text-navy-950">
+
+  <!-- TOAST / CUSTOM MESSAGE BOX (Pengganti alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- MODAL KONFIRMASI KUSTOM -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 border border-cyan-500/30 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+        <i class="fa-solid fa-circle-question"></i>
+      </div>
+      <h3 id="confirm-title" class="text-xl font-bold text-white mb-2">Konfirmasi</h3>
+      <p id="confirm-message" class="text-slate-300 text-sm mb-6 leading-relaxed">Apakah Anda yakin?</p>
+      <div class="flex gap-3 justify-center">
+        <button id="confirm-cancel" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+          Batal
+        </button>
+        <button id="confirm-ok" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-accent-orange to-accent-amber text-navy-950 font-bold text-sm shadow-lg hover:opacity-95 transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HALAMAN LOGIN / MASUK SISWA                                        -->
+  <!-- ===================================================================== -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative">
+    <!-- Tombol Pintas Portal Guru & Fullscreen di Halaman Login -->
+    <div class="fixed top-4 right-4 z-30 flex items-center gap-2 no-print">
+      <button onclick="openTeacherLoginModal()" class="glass-panel px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-300 hover:text-white border border-amber-500/40 hover:border-amber-400 flex items-center gap-2 shadow-lg transition">
+        <i class="fa-solid fa-chalkboard-user text-accent-orange"></i>
+        <span>Portal Guru (Laporan Kunjungan)</span>
+      </button>
+      <button onclick="toggleFullscreen()" title="Layar Penuh" class="glass-panel w-9 h-9 rounded-xl flex items-center justify-center text-slate-300 hover:text-white transition">
+        <i class="fa-solid fa-expand"></i>
+      </button>
+    </div>
+
+    <div class="glass-panel max-w-4xl w-full rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-white/15 relative overflow-hidden">
+      <!-- Dekorasi Cahaya -->
+      <div class="absolute -top-24 -left-24 w-56 h-56 bg-accent-cyan/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-56 h-56 bg-accent-orange/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Kolom Kiri: Branding & Kubus 3D -->
+      <div class="lg:col-span-5 flex flex-col items-center text-center lg:items-start lg:text-left space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold tracking-wide uppercase">
+          <i class="fa-solid fa-sparkles text-amber-400"></i> Kurikulum Merdeka • SD
+        </div>
+
+        <div class="flex items-center justify-center w-full py-3">
+          <div class="scene-3d">
+            <div class="cube-3d">
+              <div class="cube-face face-front"><i class="fa-solid fa-pencil text-2xl mb-1"></i>Sketsa</div>
+              <div class="cube-face face-back"><i class="fa-solid fa-recycle text-2xl mb-1"></i>Daur Ulang</div>
+              <div class="cube-face face-right"><i class="fa-solid fa-palette text-2xl mb-1"></i>Warna</div>
+              <div class="cube-face face-left"><i class="fa-solid fa-cubes text-2xl mb-1"></i>Kriya 3D</div>
+              <div class="cube-face face-top"><i class="fa-solid fa-eye text-2xl mb-1"></i>Perspektif</div>
+              <div class="cube-face face-bottom"><i class="fa-solid fa-award text-2xl mb-1"></i>ASAS 40</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Gesit Muji Rahayu <span class="bg-gradient-to-r from-accent-orange via-accent-amber to-accent-cyan bg-clip-text text-transparent">LMS</span>
+          </h1>
+          <p class="text-cyan-300 font-semibold text-base mt-1">Seni Rupa — Kelas 4 Sekolah Dasar</p>
+          <p class="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
+            Platform belajar interaktif 3D: Eksplorasi Sketsa Lingkungan Sekitar, Kerajinan Daur Ulang Plastik, Media Peraga 3D, dan Latihan Soal ASAS.
+          </p>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Form Masuk Siswa -->
+      <div class="lg:col-span-7 bg-navy-900/80 rounded-2xl p-6 sm:p-7 border border-white/10">
+        <div class="mb-5">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-id-card-clip text-accent-orange"></i> Masuk Ruang Belajar Siswa
+          </h2>
+          <p class="text-slate-400 text-xs sm:text-sm mt-1">Silakan lengkapi identitasmu untuk mencatat kehadiran & nilai latihan.</p>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label for="input-school" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              Nama Sekolah <span class="text-accent-orange">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-cyan-400">
+                <i class="fa-solid fa-school"></i>
+              </span>
+              <input type="text" id="input-school" required placeholder="Contoh: SDN 1 Pengaron"
+                class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 text-white placeholder-slate-500 text-sm outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              Nama Lengkap Siswa <span class="text-accent-orange">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-400">
+                <i class="fa-solid fa-user-graduate"></i>
+              </span>
+              <input type="text" id="input-name" required placeholder="Ketik nama lengkapmu di sini..."
+                class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-white placeholder-slate-500 text-sm outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-class" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+              Kelas
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-400">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </span>
+              <select id="input-class"
+                class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-emerald-400 text-white text-sm outline-none transition">
+                <option value="Kelas 4" selected>Kelas 4 SD (Fase B - Kurikulum Merdeka)</option>
+                <option value="Kelas 4A">Kelas 4A</option>
+                <option value="Kelas 4B">Kelas 4B</option>
+                <option value="Kelas 4C">Kelas 4C</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-accent-orange via-amber-500 to-accent-amber text-navy-950 font-extrabold text-sm sm:text-base shadow-lg shadow-orange-500/25 hover:brightness-110 active:scale-[0.99] transition flex items-center justify-center gap-2 mt-2">
+            <span>Mulai Belajar Seni Rupa</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+            <span><i class="fa-solid fa-shield-halved text-cyan-400 mr-1"></i> Khusus Bapak/Ibu Guru:</span>
+            <button type="button" onclick="openTeacherLoginModal()" class="text-amber-300 hover:text-amber-200 font-bold underline underline-offset-2 transition">
+              Masuk Portal Guru &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL LOGIN PORTAL GURU (NAMA SEKOLAH + PASSWORD SDI 1028) -->
+  <div id="teacher-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel max-w-md w-full rounded-3xl border border-amber-500/35 overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between bg-navy-900/95">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-white text-lg">Portal Guru</h3>
+            <p class="text-xs text-slate-400">Laporan Kunjungan & Nilai Siswa</p>
+          </div>
+        </div>
+        <button onclick="closeTeacherLoginModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/80 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="teacher-login-form" class="p-6 space-y-4">
+        <div>
+          <label for="teacher-school-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Nama Sekolah yang Dipantau <span class="text-accent-orange">*</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-cyan-400">
+              <i class="fa-solid fa-school"></i>
+            </span>
+            <input type="text" id="teacher-school-input" list="school-suggestions" required placeholder="Ketik nama sekolah, misal: SDN 1 Pengaron"
+              class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 text-white placeholder-slate-500 text-sm outline-none transition" />
+            <datalist id="school-suggestions"></datalist>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Pilih dari saran sekolah tercatat atau ketik manual nama sekolah.</p>
+        </div>
+
+        <div>
+          <label for="teacher-password-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+            Password Guru <span class="text-accent-orange">*</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-400">
+              <i class="fa-solid fa-key"></i>
+            </span>
+            <input type="password" id="teacher-password-input" required placeholder="Masukkan password guru..."
+              class="w-full pl-10 pr-11 py-3 rounded-xl bg-navy-950/90 border border-slate-700 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-white placeholder-slate-500 text-sm outline-none transition" />
+            <button type="button" onclick="toggleTeacherPasswordVisibility()" title="Lihat/Sembunyikan Password"
+              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-white transition">
+              <i id="teacher-eye-icon" class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="teacher-login-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-semibold flex items-center gap-2">
+          <i class="fa-solid fa-triangle-exclamation text-rose-400"></i>
+          <span id="teacher-login-error-text">Password guru tidak sesuai.</span>
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <button type="button" onclick="closeTeacherLoginModal()"
+            class="w-1/3 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs sm:text-sm transition">
+            Batal
+          </button>
+          <button type="submit"
+            class="w-2/3 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-accent-orange text-navy-950 font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-lock-open"></i>
+            <span>Buka Laporan Sekolah</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1B. DASHBOARD PORTAL GURU (TERLINDUNGI PASSWORD)                      -->
+  <!-- ===================================================================== -->
+  <section id="teacher-portal-screen" class="hidden flex-col min-h-screen">
+    <!-- Top Bar Portal Guru -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-amber-500/25 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-accent-orange flex items-center justify-center text-navy-950 font-extrabold text-lg shadow-md">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-white text-base sm:text-lg">Gesit Muji Rahayu LMS</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-bold uppercase">Portal Guru</span>
+            </div>
+            <p class="text-xs text-cyan-300 font-semibold" id="teacher-header-school">Sekolah: -</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchTeacherSchool()"
+            class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-school-flag"></i>
+            <span>Ganti Sekolah</span>
+          </button>
+          <button onclick="logoutTeacherPortal()"
+            class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/30 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Kembali ke Halaman Siswa</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama Portal Guru -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-amber-500/25 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase">Monitoring Pembelajaran & Evaluasi</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1.5" id="teacher-report-title">
+              Laporan Kunjungan & Nilai Siswa — Sekolah
+            </h1>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">
+              Daftar kehadiran murid yang mengunjungi LMS dan hasil pengerjaan Latihan Soal ASAS Seni Rupa Kelas 4.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button onclick="exportTeacherCSV()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition">
+              <i class="fa-solid fa-file-csv"></i> Export CSV
+            </button>
+            <button onclick="window.print()"
+              class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition">
+              <i class="fa-solid fa-print"></i> Cetak Laporan
+            </button>
+            <button onclick="seedDemoDataForTeacher()"
+              class="px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-white/10 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition" title="Tambahkan data contoh untuk simulasi">
+              <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Data Contoh
+            </button>
+            <button onclick="confirmClearTeacherSchoolData()"
+              class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/30 font-semibold text-xs sm:text-sm flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-trash-can"></i> Hapus Riwayat Sekolah Ini
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Statistik Sekolah -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-navy-900/90 border border-white/10 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-door-open"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">Total Kunjungan Murid</p>
+              <p id="t-stat-visits" class="text-2xl font-extrabold text-white">0</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-navy-900/90 border border-white/10 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">Jumlah Siswa Unik</p>
+              <p id="t-stat-unique" class="text-2xl font-extrabold text-purple-300">0</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-navy-900/90 border border-white/10 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">Sudah Mengerjakan ASAS</p>
+              <p id="t-stat-done" class="text-2xl font-extrabold text-emerald-400">0</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-navy-900/90 border border-white/10 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">Rata-Rata Nilai ASAS</p>
+              <p id="t-stat-avg" class="text-2xl font-extrabold text-amber-400">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar Filter & Toggle Semua Sekolah -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center no-print">
+          <div class="md:col-span-5 relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input type="text" id="teacher-search-input" oninput="renderTeacherPortalTable()" placeholder="Cari nama lengkap atau kelas siswa..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-xs sm:text-sm outline-none focus:border-cyan-400" />
+          </div>
+
+          <div class="md:col-span-3">
+            <select id="teacher-status-filter" onchange="renderTeacherPortalTable()"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-xs sm:text-sm outline-none focus:border-cyan-400">
+              <option value="all">Semua Status Pengerjaan</option>
+              <option value="done">Sudah Ujian ASAS</option>
+              <option value="pending">Belum Ujian ASAS</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-4 flex items-center justify-end">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer px-4 py-2.5 rounded-xl bg-navy-900/90 border border-white/10 hover:border-amber-400/40 transition select-none">
+              <input type="checkbox" id="teacher-show-all-schools" onchange="renderTeacherPortalTable()" class="w-4 h-4 accent-amber-400 rounded" />
+              <span class="text-xs sm:text-sm font-semibold text-slate-200">Tampilkan Semua Sekolah</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tabel Rekap Kunjungan Siswa -->
+        <div class="overflow-x-auto rounded-2xl border border-white/10">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-navy-900 text-amber-300 border-b border-white/10">
+                <th class="p-3.5">No</th>
+                <th class="p-3.5">Nama Lengkap Siswa</th>
+                <th class="p-3.5">Kelas</th>
+                <th class="p-3.5">Nama Sekolah</th>
+                <th class="p-3.5">Waktu Kunjungan</th>
+                <th class="p-3.5 text-center">Status ASAS</th>
+                <th class="p-3.5 text-center">Nilai / Skor</th>
+                <th class="p-3.5 text-center">Predikat</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-report-tbody" class="divide-y divide-white/5 text-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer class="border-t border-white/10 py-4 px-4 text-center text-xs text-slate-400 no-print">
+      &copy; 2026 <span class="text-amber-300 font-semibold">Gesit Muji Rahayu LMS — Portal Guru</span> • Sistem Monitoring Pembelajaran Seni Rupa Kelas 4 SD.
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. APLIKASI UTAMA (DASHBOARD LMS)                                     -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden flex-col min-h-screen">
+    <!-- TOP NAVBAR -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-accent-orange to-accent-amber flex items-center justify-center text-navy-950 font-extrabold text-lg shadow-md">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-white text-base sm:text-lg tracking-tight">Gesit Muji Rahayu LMS</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase">Seni Rupa</span>
+            </div>
+            <p class="text-[11px] text-slate-400">Kurikulum Merdeka • Fase B</p>
+          </div>
+        </div>
+
+        <!-- Info Siswa Aktif & Aksi -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-2xl bg-navy-900/90 border border-white/10">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 text-navy-950 font-bold flex items-center justify-center text-sm" id="nav-avatar">
+              S
+            </div>
+            <div class="text-xs leading-tight">
+              <p class="font-bold text-white" id="nav-student-name">Nama Siswa</p>
+              <p class="text-cyan-300" id="nav-student-meta">Kelas 4 • Sekolah</p>
+            </div>
+          </div>
+
+          <button onclick="toggleFullscreen()" title="Layar Penuh (IFP / Monitor)"
+            class="p-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 border border-white/10 transition text-sm">
+            <i class="fa-solid fa-expand"></i>
+          </button>
+
+          <button onclick="logoutStudent()"
+            class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/30 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="hidden sm:inline">Ganti Siswa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sapaan Banner Mobile -->
+      <div class="md:hidden px-4 py-2 bg-navy-900/70 border-t border-white/5 flex items-center justify-between text-xs">
+        <span class="text-slate-300">Halo, <strong class="text-amber-400" id="mobile-student-name">Siswa</strong></span>
+        <span class="text-cyan-300" id="mobile-student-school">SDN</span>
+      </div>
+
+      <!-- NAVIGASI 5 TAB UTAMA -->
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 overflow-x-auto">
+        <div class="flex items-center gap-2 min-w-max">
+          <button onclick="switchTab('tab-bab1')" id="btn-tab-bab1"
+            class="tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-gradient-to-r from-accent-orange to-accent-amber text-navy-950 shadow-md">
+            <i class="fa-solid fa-pencil-ruler"></i>
+            <span>Bab 1: Sketsa & Lingkungan</span>
+          </button>
+
+          <button onclick="switchTab('tab-bab2')" id="btn-tab-bab2"
+            class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition bg-navy-900/70 text-slate-300 hover:text-white border border-white/10">
+            <i class="fa-solid fa-recycle text-emerald-400"></i>
+            <span>Bab 2: Daur Ulang Plastik</span>
+          </button>
+
+          <button onclick="switchTab('tab-3d')" id="btn-tab-3d"
+            class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition bg-navy-900/70 text-slate-300 hover:text-white border border-white/10">
+            <i class="fa-solid fa-cube text-cyan-400"></i>
+            <span>Media Peraga 3D</span>
+          </button>
+
+          <button onclick="switchTab('tab-asas')" id="btn-tab-asas"
+            class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition bg-navy-900/70 text-slate-300 hover:text-white border border-white/10">
+            <i class="fa-solid fa-file-signature text-amber-400"></i>
+            <span>Latihan ASAS (40 Soal)</span>
+          </button>
+
+          <button onclick="switchTab('tab-laporan')" id="btn-tab-laporan"
+            class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition bg-navy-900/70 text-slate-300 hover:text-white border border-white/10">
+            <i class="fa-solid fa-chart-column text-purple-400"></i>
+            <span>Hasil Belajarku</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: MATERI BAB 1 (MENGGAMBAR SKETSA & LINGKUNGAN SEKITAR)      -->
+      <!-- ================================================================= -->
+      <section id="tab-bab1" class="tab-content space-y-6">
+        <!-- Hero Header Bab 1 -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 border-l-4 border-l-accent-orange relative overflow-hidden">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-3xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-bold">
+                <i class="fa-solid fa-book-open"></i> BAB 1 • SENI RUPA KELAS 4
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Menggambar Sketsa & Mengenal Lingkungan Sekitar</h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Belajar mengamati bentuk rumah tetangga, mengenal unsur-unsur dasar seni rupa, teknik arsiran gelap terang, dan prinsip perspektif jauh-dekat.
+              </p>
+            </div>
+            <!-- Ilustrasi SVG Sketsa Rumah -->
+            <div class="bg-navy-950/80 p-4 rounded-2xl border border-white/10 flex-shrink-0 mx-auto lg:mx-0">
+              <svg width="210" height="125" viewBox="0 0 210 125" class="rounded-xl">
+                <rect width="210" height="125" fill="#0F1C3A" rx="10"/>
+                <!-- Garis Horizon -->
+                <line x1="10" y1="85" x2="200" y2="85" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 3"/>
+                <!-- Rumah Dekat (Besar) -->
+                <polygon points="30,50 65,25 100,50" fill="none" stroke="#FFB800" stroke-width="2"/>
+                <rect x="36" y="50" width="58" height="45" fill="none" stroke="#F8FAFC" stroke-width="2"/>
+                <rect x="58" y="68" width="14" height="27" fill="none" stroke="#FF6B2C" stroke-width="1.8"/>
+                <rect x="42" y="58" width="10" height="10" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+                <!-- Arsiran Atap -->
+                <line x1="45" y1="42" x2="85" y2="42" stroke="#FFB800" stroke-width="1" opacity="0.7"/>
+                <line x1="52" y1="35" x2="78" y2="35" stroke="#FFB800" stroke-width="1" opacity="0.7"/>
+                <!-- Rumah Jauh (Kecil - Perspektif) -->
+                <polygon points="135,63 152,50 169,63" fill="none" stroke="#FFB800" stroke-width="1.5" opacity="0.8"/>
+                <rect x="139" y="63" width="26" height="22" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+                <text x="105" y="115" fill="#94A3B8" font-size="10" text-anchor="middle" font-family="Plus Jakarta Sans">Sketsa Perspektif: Dekat Besar, Jauh Kecil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Materi Bab 1 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 1. Pengertian Sketsa -->
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-orange-500/20 text-accent-orange flex items-center justify-center text-xl">
+              <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">1. Pengertian & Tujuan Sketsa</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              <strong>Sketsa</strong> adalah gambar rancangan awal yang dibuat secara kasar, ringan, dan bersifat sementara sebelum gambar diselesaikan secara utuh.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 bg-navy-950/60 p-4 rounded-2xl border border-white/5">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i><span>Menentukan <strong>proporsi</strong> (perbandingan ukuran antar bagian objek) agar wajar.</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i><span>Mengatur <strong>komposisi</strong> (tata letak objek) agar seimbang di kertas gambar.</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check-circle text-emerald-400 mt-0.5"></i><span>Goresan awal dibuat <strong>tipis dan ringan</strong> agar mudah dihapus bila terjadi kesalahan.</span></li>
+            </ul>
+          </div>
+
+          <!-- 2. Perspektif & Rumah Tetangga -->
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-cyan-500/20 text-accent-cyan flex items-center justify-center text-xl">
+              <i class="fa-solid fa-house-chimney"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">2. Menggambar Rumah & Perspektif</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Saat mengamati deretan rumah tetangga di lingkungan sekitar, mata kita menangkap kesan ruang jauh dan dekat yang disebut <strong>Perspektif</strong>.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-2xl bg-cyan-950/50 border border-cyan-500/20">
+                <p class="text-xs font-bold text-cyan-300 uppercase">Objek Dekat Mata</p>
+                <p class="text-xs text-slate-300 mt-1">Tampak <strong>lebih besar</strong>, tinggi, dan detail bagiannya terlihat sangat jelas.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-950/40 border border-amber-500/20">
+                <p class="text-xs font-bold text-amber-300 uppercase">Objek Jauh dari Mata</p>
+                <p class="text-xs text-slate-300 mt-1">Tampak <strong>lebih kecil</strong> dan detail bagiannya terlihat samar.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Unsur-Unsur Seni Rupa -->
+          <div class="glass-card rounded-3xl p-6 space-y-4 md:col-span-2">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-accent-amber flex items-center justify-center text-xl">
+                <i class="fa-solid fa-shapes"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-white">3. Unsur-Unsur Seni Rupa dalam Sketsa</h3>
+                <p class="text-xs text-slate-400">Komponen pembentuk karya gambar dua dimensi</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-4 rounded-2xl bg-navy-950/70 border border-white/10">
+                <h4 class="font-bold text-amber-400 text-sm mb-1">Titik & Garis</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  <strong>Titik</strong> adalah unsur terkecil awal goresan. <strong>Garis lurus</strong> memberi kesan kaku/kokoh (tembok rumah), sedangkan <strong>garis lengkung/bergelombang</strong> untuk awan, pohon, dan air.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy-950/70 border border-white/10">
+                <h4 class="font-bold text-cyan-400 text-sm mb-1">Bidang & Bentuk</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  <strong>Bentuk geometris</strong> beraturan seperti atap segitiga & pintu persegi panjang. <strong>Bentuk organis</strong> bebas seperti pepohonan dan batu.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy-950/70 border border-white/10">
+                <h4 class="font-bold text-emerald-400 text-sm mb-1">Warna Primer & Sekunder</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  <strong>Warna Primer</strong> (pokok): Merah, Kuning, Biru. Pencampuran <strong>Merah + Kuning = Oranye</strong>, Kuning + Biru = Hijau, Merah + Biru = Ungu.
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy-950/70 border border-white/10">
+                <h4 class="font-bold text-orange-400 text-sm mb-1">Tekstur & Gelap Terang</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  <strong>Tekstur</strong> adalah kesan kasar/halus permukaan. <strong>Gelap terang (teknik arsir)</strong> memberi kesan volume 3D; bagian terkena cahaya dibiarkan terang.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Alat & Bahan Menggambar -->
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-pencil"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">4. Jenis Pensil & Alat Sketsa</h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-navy-950/70 border border-white/5 flex items-center justify-between">
+                <span class="font-bold text-cyan-300">Pensil H / HB</span>
+                <span class="text-slate-300 text-right">Keras & tipis — cocok untuk garis sketsa awal</span>
+              </div>
+              <div class="p-3 rounded-xl bg-navy-950/70 border border-white/5 flex items-center justify-between">
+                <span class="font-bold text-amber-300">Pensil 2B / 4B / 6B</span>
+                <span class="text-slate-300 text-right">Lunak & pekat — cocok untuk tebalkan garis & arsir gelap</span>
+              </div>
+              <div class="p-3 rounded-xl bg-navy-950/70 border border-white/5 flex items-center justify-between">
+                <span class="font-bold text-orange-300">Alat Pendukung</span>
+                <span class="text-slate-300 text-right">Kertas gambar, penghapus bersih, penggaris, pensil warna</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. 5 Langkah Menggambar Sketsa Rumah -->
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <div class="w-11 h-11 rounded-2xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-list-ol"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">5. Langkah Menggambar Sketsa Rumah</h3>
+            <ol class="space-y-2 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-accent-orange text-navy-950 font-bold flex items-center justify-center text-xs shrink-0">1</span><span><strong>Mengamati objek</strong> rumah dan lingkungan sekitar secara langsung.</span></li>
+              <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-accent-amber text-navy-950 font-bold flex items-center justify-center text-xs shrink-0">2</span><span>Menentukan sudut pandang mata dan <strong>garis horizon</strong>.</span></li>
+              <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-accent-cyan text-navy-950 font-bold flex items-center justify-center text-xs shrink-0">3</span><span>Membuat <strong>sketsa tipis</strong> bentuk dasar geometris (segitiga, persegi).</span></li>
+              <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-emerald-400 text-navy-950 font-bold flex items-center justify-center text-xs shrink-0">4</span><span>Menambahkan detail pintu, jendela, genteng, pagar, dan pohon.</span></li>
+              <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-purple-400 text-navy-950 font-bold flex items-center justify-center text-xs shrink-0">5</span><span>Memberikan <strong>arsiran gelap-terang</strong> dan pewarnaan rapi.</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: MATERI BAB 2 (DAUR ULANG KERAJINAN PLASTIK BEKAS)          -->
+      <!-- ================================================================= -->
+      <section id="tab-bab2" class="tab-content hidden space-y-6">
+        <!-- Hero Header Bab 2 -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 border-l-4 border-l-emerald-400 relative overflow-hidden">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-3xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
+                <i class="fa-solid fa-leaf"></i> BAB 2 • SENI KRIYA & PEDULI LINGKUNGAN
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Daur Ulang Kerajinan dari Plastik Bekas & Ekspresi Seni</h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Mengubah limbah plastik yang sulit terurai menjadi karya seni rupa 2 dimensi dan 3 dimensi yang indah, berguna, dan ramah lingkungan.
+              </p>
+            </div>
+            <!-- Ilustrasi SVG Kerajinan Botol & Bunga Plastik -->
+            <div class="bg-navy-950/80 p-4 rounded-2xl border border-white/10 flex-shrink-0 mx-auto lg:mx-0">
+              <svg width="210" height="125" viewBox="0 0 210 125" class="rounded-xl">
+                <rect width="210" height="125" fill="#0F1C3A" rx="10"/>
+                <!-- Pot / Tempat Pensil Botol Bekas -->
+                <rect x="45" y="55" width="42" height="50" rx="6" fill="#06B6D4" opacity="0.85"/>
+                <rect x="45" y="68" width="42" height="10" fill="#FFB800"/>
+                <circle cx="58" cy="62" r="2.5" fill="#050B18"/>
+                <circle cx="74" cy="62" r="2.5" fill="#050B18"/>
+                <!-- Pensil di dalam tempat pensil -->
+                <rect x="54" y="32" width="5" height="23" fill="#FF6B2C" transform="rotate(-10 54 32)"/>
+                <rect x="70" y="30" width="5" height="25" fill="#10B981" transform="rotate(8 70 30)"/>
+                <!-- Bunga dari Sedotan Plastik -->
+                <line x1="145" y1="105" x2="145" y2="55" stroke="#10B981" stroke-width="3"/>
+                <circle cx="145" cy="48" r="14" fill="#FF6B2C"/>
+                <circle cx="145" cy="48" r="6" fill="#FFB800"/>
+                <text x="105" y="118" fill="#94A3B8" font-size="10" text-anchor="middle" font-family="Plus Jakarta Sans">Kriya 3D: Tempat Pensil & Bunga Plastik</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Materi Bab 2 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Prinsip 3R -->
+          <div class="glass-card rounded-3xl p-6 space-y-3 md:col-span-3">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-arrows-spin text-emerald-400"></i> 1. Dampak Sampah Plastik & Gerakan 3R
+            </h3>
+            <p class="text-slate-300 text-sm">
+              Sampah plastik sangat berbahaya jika dibuang sembarangan karena <strong>sangat sulit terurai oleh tanah (membutuhkan ratusan tahun)</strong> sehingga mencemari tanah dan air. Solusinya adalah prinsip <strong>3R</strong>:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-cyan-950/50 border border-cyan-500/25">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-500 text-navy-950 font-extrabold text-xs">REDUCE (Mengurangi)</span>
+                <p class="text-xs sm:text-sm text-slate-200 mt-2.5">Mengurangi pemakaian plastik sekali pakai, misalnya membawa tas belanja kain sendiri dari rumah.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-amber-950/40 border border-amber-500/25">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-navy-950 font-extrabold text-xs">REUSE (Menggunakan Kembali)</span>
+                <p class="text-xs sm:text-sm text-slate-200 mt-2.5">Menggunakan kembali barang plastik yang masih layak pakai berulang kali, seperti botol minum isi ulang.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-950/50 border border-emerald-500/25">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-400 text-navy-950 font-extrabold text-xs">RECYCLE (Mendaur Ulang)</span>
+                <p class="text-xs sm:text-sm text-slate-200 mt-2.5">Mengolah kembali limbah plastik bekas menjadi karya kerajinan baru yang bermanfaat dan bernilai estetika.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Karya 2D vs 3D -->
+          <div class="glass-card rounded-3xl p-6 space-y-3 md:col-span-2">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-cubes-stacked text-cyan-400"></i> 2. Karya Seni Rupa 2 Dimensi & 3 Dimensi
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-navy-950/80 border border-white/10 space-y-2">
+                <h4 class="font-bold text-amber-400 text-base">Karya 2 Dimensi (2D)</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Hanya memiliki ukuran <strong>panjang dan lebar</strong> serta dinikmati dari satu arah depan.
+                </p>
+                <p class="text-xs text-cyan-300 font-semibold">Contoh Daur Ulang: Mozaik atau kolase dari tutup botol plastik warna-warni di atas papan.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy-950/80 border border-white/10 space-y-2">
+                <h4 class="font-bold text-emerald-400 text-base">Karya 3 Dimensi (3D)</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Memiliki ukuran <strong>panjang, lebar, dan tinggi (volume/ruang)</strong> sehingga dapat dilihat dari segala arah.
+                </p>
+                <p class="text-xs text-cyan-300 font-semibold">Contoh Daur Ulang: Tempat pensil karakter, vas bunga, celengan hewan dari botol plastik, dan bunga sedotan.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keselamatan Kerja & Kebersihan -->
+          <div class="glass-card rounded-3xl p-6 space-y-3">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-accent-orange"></i> 3. Langkah & Keselamatan
+            </h3>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-droplet text-cyan-400 mt-1"></i><span><strong>Langkah Pertama:</strong> Cuci bersih botol/plastik bekas dan keringkan sebelum diolah.</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-scissors text-amber-400 mt-1"></i><span>Gunakan gunting/cutter dengan <strong>hati-hati</strong> dan minta pendampingan guru.</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-fill-drip text-emerald-400 mt-1"></i><span>Gunakan <strong>lem tembak</strong> agar kuat dan <strong>cat akrilik/piloks</strong> agar warna tidak luntur terkena air.</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-broom text-purple-400 mt-1"></i><span><strong>Apresiasi & Kebersihan:</strong> Menghargai karya teman dengan sopan serta membersihkan sisa potongan plastik di kelas.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: MEDIA & ALAT PERAGA 3D SENI RUPA INTERAKTIF                -->
+      <!-- ================================================================= -->
+      <section id="tab-3d" class="tab-content hidden space-y-6">
+        <div class="glass-panel rounded-3xl p-6 border border-cyan-500/25">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">LABORATORIUM VISUAL 3D</span>
+              <h2 class="text-2xl font-extrabold text-white mt-1">Alat Peraga 3D: Perspektif Lingkungan & Kriya Daur Ulang</h2>
+              <p class="text-slate-300 text-xs sm:text-sm">Geser layar 3D dengan mouse atau jari untuk memutar sudut pandang, serta pilih model 3D di bawah ini!</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="set3DScene('perspektif')" id="btn-3d-perspektif"
+                class="px-4 py-2 rounded-xl bg-cyan-500 text-navy-950 font-bold text-xs sm:text-sm transition">
+                <i class="fa-solid fa-city mr-1"></i> 1. Perspektif Rumah 3D
+              </button>
+              <button onclick="set3DScene('botol')" id="btn-3d-botol"
+                class="px-4 py-2 rounded-xl bg-navy-800 text-slate-200 hover:bg-navy-700 font-semibold text-xs sm:text-sm border border-white/10 transition">
+                <i class="fa-solid fa-bottle-water mr-1 text-emerald-400"></i> 2. Vas & Tempat Pensil 3D
+              </button>
+              <button onclick="set3DScene('geometri')" id="btn-3d-geometri"
+                class="px-4 py-2 rounded-xl bg-navy-800 text-slate-200 hover:bg-navy-700 font-semibold text-xs sm:text-sm border border-white/10 transition">
+                <i class="fa-solid fa-cubes mr-1 text-amber-400"></i> 3. Bentuk Geometris & Cahaya
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Three.js -->
+          <div class="relative w-full h-[360px] sm:h-[430px] rounded-2xl overflow-hidden border border-white/15 bg-navy-950">
+            <div id="threejs-container" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+            <div id="threejs-caption" class="absolute bottom-3 left-3 right-3 glass-panel px-4 py-2.5 rounded-xl text-xs sm:text-sm text-cyan-200 flex flex-wrap items-center justify-between gap-2">
+              <span><i class="fa-solid fa-hand-pointer text-amber-400 mr-1.5"></i><strong>Mode Perspektif 3D:</strong> Perhatikan deretan rumah dari dekat ke jauh menuju titik hilang!</span>
+              <span class="text-[11px] text-slate-400">Seret untuk memutar 360°</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanvas Sketsa Mini Interaktif untuk Siswa -->
+        <div class="glass-panel rounded-3xl p-6 border border-amber-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-paintbrush text-accent-amber"></i> Papan Latihan Sketsa & Arsiran Digital
+              </h3>
+              <p class="text-xs text-slate-400">Coba latih goresan tipis (Pensil HB), sedang (2B), pekat (4B/6B), penghapus, atau simpan hasil sketsamu!</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setBrush('#94A3B8', 1.8)" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold transition">Pensil HB</button>
+              <button onclick="setBrush('#CBD5E1', 3)" class="px-3 py-1.5 rounded-lg bg-slate-500 hover:bg-slate-400 text-white text-xs font-semibold transition">Pensil 2B</button>
+              <button onclick="setBrush('#F8FAFC', 5)" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-white text-navy-950 text-xs font-bold transition">Pensil 4B</button>
+              <button onclick="setBrush('#FFFFFF', 8)" class="px-3 py-1.5 rounded-lg bg-amber-300 hover:bg-amber-200 text-navy-950 text-xs font-bold transition">Pensil 6B</button>
+              <button onclick="setBrush('#FF6B2C', 4)" class="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-400 text-white text-xs font-semibold transition">Oranye</button>
+              <button onclick="setBrush('#06B6D4', 4)" class="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-navy-950 text-xs font-semibold transition">Biru Cyan</button>
+              <button onclick="setBrush('#050B18', 16)" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-200 border border-white/15 text-xs font-semibold transition">
+                <i class="fa-solid fa-eraser mr-1 text-amber-400"></i> Penghapus
+              </button>
+              <button onclick="clearSketchPad()" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-semibold transition">
+                <i class="fa-solid fa-trash-can mr-1"></i> Bersihkan
+              </button>
+              <button onclick="saveSketchImage()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-navy-950 text-xs font-bold transition">
+                <i class="fa-solid fa-download mr-1"></i> Simpan Gambar
+              </button>
+            </div>
+          </div>
+          <div class="w-full h-56 rounded-2xl overflow-hidden border border-white/15 bg-navy-950">
+            <canvas id="sketch-canvas" class="w-full h-full touch-none cursor-crosshair"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: LATIHAN SOAL ASAS (40 SOAL PILIHAN GANDA ACAK)             -->
+      <!-- ================================================================= -->
+      <section id="tab-asas" class="tab-content hidden space-y-6">
+        <!-- Layar Mulai Ujian -->
+        <div id="quiz-intro-card" class="glass-panel rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto border border-amber-500/30 space-y-5">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent-orange to-accent-amber text-navy-950 flex items-center justify-center text-3xl mx-auto shadow-lg">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Latihan Soal ASAS Seni Rupa Kelas 4</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Terdiri dari <strong>40 soal pilihan ganda</strong> dengan waktu pengerjaan <strong>120 menit (2 jam)</strong> lengkap dengan ilustrasi gambar materi Bab 1 & Bab 2. Setiap kali kamu memulai latihan, <strong>urutan soal dan pilihan jawaban akan diacak secara otomatis!</strong>
+          </p>
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto text-xs sm:text-sm">
+            <div class="p-3 rounded-2xl bg-navy-900/90 border border-white/10">
+              <p class="text-cyan-400 font-extrabold text-lg">40</p>
+              <p class="text-slate-400">Butir Soal</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-navy-900/90 border border-white/10">
+              <p class="text-amber-400 font-extrabold text-lg">120 Menit</p>
+              <p class="text-slate-400">Waktu Mengerjakan</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-navy-900/90 border border-white/10">
+              <p class="text-emerald-400 font-extrabold text-lg">Acak</p>
+              <p class="text-slate-400">Soal & Opsi</p>
+            </div>
+          </div>
+          <button onclick="startQuiz()"
+            class="px-8 py-4 rounded-2xl bg-gradient-to-r from-accent-orange to-accent-amber text-navy-950 font-extrabold text-base shadow-xl shadow-orange-500/25 hover:brightness-110 transition inline-flex items-center gap-2">
+            <i class="fa-solid fa-play"></i> Mulai Mengerjakan Sekarang
+          </button>
+        </div>
+
+        <!-- Area Pengerjaan Soal Aktif -->
+        <div id="quiz-active-area" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Kolom Soal Utama -->
+          <div class="lg:col-span-8 space-y-4">
+            <!-- Bar Info Atas Soal -->
+            <div class="glass-panel rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-bold text-xs sm:text-sm">
+                  Soal <span id="q-current-num">1</span> dari 40
+                </span>
+                <span id="q-category-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs">Bab 1</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 text-xs font-semibold">
+                  Waktu Mengerjakan: 120 Menit
+                </span>
+                <div class="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono font-bold text-xs sm:text-sm flex items-center gap-1.5" title="Sisa waktu pengerjaan (120 menit)">
+                  <i class="fa-regular fa-clock"></i>
+                  <span id="quiz-timer">120:00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Pertanyaan -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-7 space-y-5 border border-white/10">
+              <!-- Wadah Ilustrasi SVG jika soal memiliki gambar -->
+              <div id="q-illustration-box" class="hidden bg-navy-950/90 p-4 rounded-2xl border border-cyan-500/25 flex justify-center"></div>
+
+              <h3 id="q-text" class="text-base sm:text-lg font-bold text-white leading-relaxed">
+                Pertanyaan akan muncul di sini...
+              </h3>
+
+              <!-- Pilihan Jawaban A, B, C, D -->
+              <div id="q-options" class="space-y-3"></div>
+
+              <!-- Navigasi Prev / Next / Submit -->
+              <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="prevQuestion()" id="btn-prev-q"
+                  class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 disabled:opacity-40 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 transition">
+                  <i class="fa-solid fa-chevron-left"></i> Sebelumnya
+                </button>
+
+                <button onclick="confirmFinishQuiz()"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm flex items-center gap-2 shadow-lg transition">
+                  <i class="fa-solid fa-paper-plane"></i> Selesai & Kumpulkan
+                </button>
+
+                <button onclick="nextQuestion()" id="btn-next-q"
+                  class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-navy-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                  Selanjutnya <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Navigasi Nomor 1 - 40 -->
+          <div class="lg:col-span-4">
+            <div class="glass-panel rounded-3xl p-5 sticky top-36 space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-white text-sm">Navigasi Nomor Soal</h4>
+                <span class="text-xs text-cyan-300 font-semibold"><span id="q-answered-count">0</span>/40 Terjawab</span>
+              </div>
+              <div id="q-number-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2"></div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/10">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Sudah dijawab</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-navy-800 border border-white/15 inline-block"></span> Belum</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layar Hasil & Pembahasan Lengkap -->
+        <div id="quiz-result-area" class="hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center border border-emerald-500/30 space-y-4">
+            <span class="px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase">Hasil Latihan ASAS Tersimpan</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Selamat, <span id="res-student-name" class="text-amber-400">Siswa</span>!</h2>
+            <p class="text-slate-300 text-sm" id="res-student-school">SDN • Kelas 4</p>
+
+            <div class="max-w-xl mx-auto grid grid-cols-3 gap-4 py-3">
+              <div class="p-4 rounded-2xl bg-navy-900/90 border border-cyan-500/30">
+                <p class="text-xs text-slate-400">Skor Akhir</p>
+                <p id="res-score" class="text-3xl sm:text-4xl font-extrabold text-cyan-400 mt-1">100</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy-900/90 border border-emerald-500/30">
+                <p class="text-xs text-slate-400">Jawaban Benar</p>
+                <p id="res-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">40</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy-900/90 border border-rose-500/30">
+                <p class="text-xs text-slate-400">Jawaban Salah</p>
+                <p id="res-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-1">0</p>
+              </div>
+            </div>
+
+            <p id="res-predicate" class="text-base font-bold text-amber-300">Predikat: Sangat Baik (A)</p>
+
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="startQuiz()"
+                class="px-6 py-3 rounded-xl bg-gradient-to-r from-accent-orange to-accent-amber text-navy-950 font-extrabold text-sm flex items-center gap-2 shadow-lg hover:brightness-110 transition">
+                <i class="fa-solid fa-shuffle"></i> Ulangi Latihan (Acak Ulang Soal)
+              </button>
+              <button onclick="switchTab('tab-laporan')"
+                class="px-6 py-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-bold text-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-user-graduate"></i> Lihat Kartu Hasil Belajarku
+              </button>
+            </div>
+          </div>
+
+          <!-- Pembahasan 40 Soal -->
+          <div class="glass-panel rounded-3xl p-6 space-y-4">
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-book-open-reader text-cyan-400"></i> Pembahasan Jawaban (40 Soal)
+            </h3>
+            <div id="quiz-review-list" class="space-y-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 5: HASIL BELAJARKU (KHUSUS SISWA AKTIF)                       -->
+      <!-- ================================================================= -->
+      <section id="tab-laporan" class="tab-content hidden space-y-6">
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-purple-500/25 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold">KARTU HASIL BELAJAR SISWA</span>
+              <h2 class="text-2xl font-extrabold text-white mt-1">Ringkasan Kunjungan & Nilai Latihanku</h2>
+              <p class="text-slate-400 text-xs sm:text-sm">Menampilkan catatan kehadiranmu dan skor latihan soal ASAS yang telah kamu kerjakan.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print">
+              <button onclick="openTeacherLoginModal()"
+                class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-chalkboard-user"></i> Portal Guru (Rekap Kelas)
+              </button>
+              <button onclick="window.print()"
+                class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-print"></i> Cetak Hasilku
+              </button>
+            </div>
+          </div>
+
+          <!-- Kartu Profil & Nilai Siswa Aktif -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-navy-900/90 border border-white/10 space-y-1">
+              <p class="text-xs text-slate-400">Identitas Siswa</p>
+              <p id="my-profile-name" class="text-lg font-extrabold text-white">-</p>
+              <p id="my-profile-school" class="text-xs text-cyan-300 font-semibold">-</p>
+              <p id="my-profile-time" class="text-[11px] text-slate-400 pt-1">Waktu Masuk: -</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-navy-900/90 border border-emerald-500/25 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-check-double"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Status Latihan ASAS</p>
+                <p id="my-exam-status" class="text-lg font-extrabold text-emerald-400">Belum Dikerjakan</p>
+                <button onclick="switchTab('tab-asas')" class="text-xs text-amber-300 hover:underline mt-1 font-semibold">
+                  Kerjakan Soal ASAS &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-navy-900/90 border border-amber-500/25 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Skor ASAS Tertinggi / Terakhir</p>
+                <p id="my-exam-score" class="text-3xl font-extrabold text-amber-400">-</p>
+                <p id="my-exam-predicate" class="text-xs text-slate-300">Menunggu pengerjaan soal</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Riwayat Sesi Siswa Ini Saja -->
+          <div class="overflow-x-auto rounded-2xl border border-white/10">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-navy-900 text-cyan-300 border-b border-white/10">
+                  <th class="p-3.5">No</th>
+                  <th class="p-3.5">Nama Lengkap</th>
+                  <th class="p-3.5">Nama Sekolah</th>
+                  <th class="p-3.5">Kelas</th>
+                  <th class="p-3.5">Waktu Kunjungan</th>
+                  <th class="p-3.5 text-center">Skor ASAS</th>
+                </tr>
+              </thead>
+              <tbody id="my-history-tbody" class="divide-y divide-white/5 text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 py-4 px-4 text-center text-xs text-slate-400 no-print">
+      &copy; 2026 <span class="text-cyan-300 font-semibold">Gesit Muji Rahayu LMS</span> — Media Pembelajaran Interaktif Seni Rupa Kelas 4 SD (Kurikulum Merdeka).
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: STATE, 40 SOAL ASAS, SHUFFLE, THREE.JS, STORAGE     -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. ILUSTRASI SVG UNTUK SOAL-SOAL BERGAMBAR
+    // =========================================================================
+    const SVG_ILLUSTRATIONS = {
+      sendokPlastik: `
+        <svg width="240" height="140" viewBox="0 0 240 140" class="rounded-xl">
+          <rect width="240" height="140" fill="#0A1329" rx="12"/>
+          <!-- Tangkai Bunga -->
+          <line x1="120" y1="125" x2="120" y2="65" stroke="#10B981" stroke-width="4"/>
+          <ellipse cx="105" cy="95" rx="14" ry="6" fill="#10B981" transform="rotate(-25 105 95)"/>
+          <ellipse cx="135" cy="90" rx="14" ry="6" fill="#10B981" transform="rotate(25 135 90)"/>
+          <!-- Kelopak dari Kepala Sendok Plastik -->
+          <ellipse cx="120" cy="36" rx="11" ry="18" fill="#FF6B2C" stroke="#FFF" stroke-width="1"/>
+          <ellipse cx="120" cy="80" rx="11" ry="18" fill="#FF6B2C" stroke="#FFF" stroke-width="1"/>
+          <ellipse cx="98" cy="58" rx="18" ry="11" fill="#FFB800" stroke="#FFF" stroke-width="1"/>
+          <ellipse cx="142" cy="58" rx="18" ry="11" fill="#FFB800" stroke="#FFF" stroke-width="1"/>
+          <ellipse cx="104" cy="42" rx="13" ry="13" fill="#06B6D4" stroke="#FFF" stroke-width="1"/>
+          <ellipse cx="136" cy="42" rx="13" ry="13" fill="#06B6D4" stroke="#FFF" stroke-width="1"/>
+          <circle cx="120" cy="58" r="10" fill="#FDE047"/>
+          <text x="120" y="134" fill="#94A3B8" font-size="10" text-anchor="middle">Bunga Hias dari Kepala Sendok Plastik Bekas</text>
+        </svg>`,
+      sketsaRumah: `
+        <svg width="240" height="140" viewBox="0 0 240 140" class="rounded-xl">
+          <rect width="240" height="140" fill="#0A1329" rx="12"/>
+          <!-- Garis Sketsa Tipis -->
+          <polygon points="65,55 120,22 175,55" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="75" y="55" width="90" height="55" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
+          <rect x="110" y="75" width="20" height="35" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+          <rect x="85" y="68" width="16" height="16" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+          <rect x="139" y="68" width="16" height="16" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+          <!-- Pohon Sketsa -->
+          <line x1="38" y1="110" x2="38" y2="75" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="38" cy="65" r="16" fill="none" stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="4 2"/>
+          <text x="120" y="130" fill="#94A3B8" font-size="10" text-anchor="middle">Rancangan Garis Tipis Awal (Sketsa)</text>
+        </svg>`,
+      perspektifJalan: `
+        <svg width="240" height="140" viewBox="0 0 240 140" class="rounded-xl">
+          <rect width="240" height="140" fill="#0A1329" rx="12"/>
+          <!-- Garis Horizon -->
+          <line x1="10" y1="55" x2="230" y2="55" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Titik Hilang -->
+          <circle cx="120" cy="55" r="3" fill="#FF6B2C"/>
+          <!-- Jalan Menyempit ke Titik Hilang -->
+          <polygon points="40,125 116,55 124,55 200,125" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+          <!-- Rumah Kiri Dekat (Besar) & Jauh (Kecil) -->
+          <rect x="22" y="45" width="38" height="45" fill="none" stroke="#FFB800" stroke-width="2"/>
+          <polygon points="18,45 41,28 64,45" fill="none" stroke="#FFB800" stroke-width="2"/>
+          <rect x="78" y="48" width="18" height="20" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+          <polygon points="76,48 87,40 98,48" fill="none" stroke="#94A3B8" stroke-width="1.3"/>
+          <text x="120" y="135" fill="#94A3B8" font-size="10" text-anchor="middle">Deretan Rumah & Jalan Menuju Titik Hilang</text>
+        </svg>`,
+      tempatPensilBotol: `
+        <svg width="240" height="140" viewBox="0 0 240 140" class="rounded-xl">
+          <rect width="240" height="140" fill="#0A1329" rx="12"/>
+          <!-- Badan Botol Bekas -->
+          <rect x="92" y="48" width="56" height="68" rx="10" fill="#06B6D4" stroke="#E2E8F0" stroke-width="1.5"/>
+          <!-- Telinga Karakter -->
+          <circle cx="102" cy="48" r="8" fill="#FFB800"/>
+          <circle cx="138" cy="48" r="8" fill="#FFB800"/>
+          <!-- Mata & Senyum -->
+          <circle cx="110" cy="70" r="3.5" fill="#050B18"/>
+          <circle cx="130" cy="70" r="3.5" fill="#050B18"/>
+          <path d="M 112 82 Q 120 90 128 82" stroke="#050B18" stroke-width="2.5" fill="none"/>
+          <!-- Pensil & Penggaris -->
+          <rect x="105" y="20" width="6" height="28" fill="#FF6B2C"/>
+          <rect x="125" y="16" width="8" height="32" fill="#10B981"/>
+          <text x="120" y="132" fill="#94A3B8" font-size="10" text-anchor="middle">Tempat Pensil Karakter dari Botol Plastik Bekas</text>
+        </svg>`,
+      bungaSedotan: `
+        <svg width="240" height="140" viewBox="0 0 240 140" class="rounded-xl">
+          <rect width="240" height="140" fill="#0A1329" rx="12"/>
+          <!-- Pot Kecil -->
+          <polygon points="102,92 138,92 132,120 108,120" fill="#FFB800"/>
+          <!-- Batang Sedotan Hijau -->
+          <line x1="120" y1="92" x2="120" y2="48" stroke="#10B981" stroke-width="4"/>
+          <line x1="120" y1="92" x2="92" y2="58" stroke="#10B981" stroke-width="3"/>
+          <line x1="120" y1="92" x2="148" y2="58" stroke="#10B981" stroke-width="3"/>
+          <!-- Kelopak Bunga Guntingan Sedotan -->
+          <circle cx="120" cy="42" r="15" fill="#EC4899" stroke="#FDE047" stroke-width="2" stroke-dasharray="3 2"/>
+          <circle cx="120" cy="42" r="5" fill="#FDE047"/>
+          <circle cx="92" cy="54" r="12" fill="#06B6D4" stroke="#FFF" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <circle cx="148" cy="54" r="12" fill="#FF6B2C" stroke="#FFF" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="120" y="133" fill="#94A3B8" font-size="10" text-anchor="middle">Rangkaian Bunga Hias dari Sedotan Plastik</text>
+        </svg>`,
+      celenganBotol: `
+        <svg width="240" height="140" viewBox="0 0 240 140" class="rounded-xl">
+          <rect width="240" height="140" fill="#0A1329" rx="12"/>
+          <!-- Badan Celengan Horizontal dari Botol -->
+          <rect x="65" y="45" width="110" height="54" rx="22" fill="#EC4899" stroke="#F8FAFC" stroke-width="1.5"/>
+          <!-- Tutup Botol sebagai Hidung -->
+          <rect x="173" y="60" width="12" height="24" rx="3" fill="#FFB800"/>
+          <!-- Lubang Koin -->
+          <rect x="105" y="43" width="28" height="5" rx="2" fill="#050B18"/>
+          <!-- Koin Masuk -->
+          <circle cx="119" cy="31" r="9" fill="#FDE047" stroke="#D97706" stroke-width="1.5"/>
+          <text x="119" y="34" fill="#78350F" font-size="9" font-weight="bold" text-anchor="middle">Rp</text>
+          <!-- Kaki dari Tutup Botol -->
+          <rect x="82" y="99" width="14" height="12" rx="2" fill="#06B6D4"/>
+          <rect x="142" y="99" width="14" height="12" rx="2" fill="#06B6D4"/>
+          <text x="120" y="130" fill="#94A3B8" font-size="10" text-anchor="middle">Celengan Bentuk Hewan dari Botol Plastik</text>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 2. BANK 40 SOAL ASAS SENI RUPA KELAS 4 (LENGKAP & AKURAT)
+    // =========================================================================
+    const MASTER_QUESTIONS = [
+      {
+        id: 1,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: SVG_ILLUSTRATIONS.sendokPlastik,
+        question: "Perhatikan gambar berikut! Karya kerajinan pada gambar tersebut memanfaatkan limbah plastik berupa...",
+        options: ["Sedotan plastik", "Sendok plastik bekas", "Kantong kresek", "Tutup botol"],
+        answerText: "Sendok plastik bekas",
+        explanation: "Kelopak bunga pada gambar dibuat dari bagian kepala sendok plastik bekas yang disusun melingkar menyerupai mahkota bunga."
+      },
+      {
+        id: 2,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Tujuan utama dari pembuatan sketsa sebelum menggambar bentuk yang sebenarnya adalah...",
+        options: [
+          "Agar gambar terlihat mahal",
+          "Sebagai rancangan awal untuk menentukan proporsi dan komposisi gambar",
+          "Menghemat penggunaan penghapus",
+          "Supaya tidak perlu diwarnai"
+        ],
+        answerText: "Sebagai rancangan awal untuk menentukan proporsi dan komposisi gambar",
+        explanation: "Sketsa berfungsi sebagai kerangka rancangan awal agar proporsi (perbandingan ukuran) dan komposisi tata letak objek tepat."
+      },
+      {
+        id: 3,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Unsur seni rupa yang paling dasar dan menjadi awal dari terbentuknya sebuah garis adalah...",
+        options: ["Bidang", "Warna", "Titik", "Tekstur"],
+        answerText: "Titik",
+        explanation: "Titik adalah unsur seni rupa paling kecil dan dasar. Kumpulan titik yang bersambung akan membentuk garis."
+      },
+      {
+        id: 4,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Saat mengamati deretan rumah tetangga dari kejauhan, rumah yang letaknya paling jauh akan terlihat...",
+        options: [
+          "Lebih besar dan jelas",
+          "Sama besar dengan rumah terdekat",
+          "Lebih kecil dan detailnya samar",
+          "Lebih tinggi menjulang"
+        ],
+        answerText: "Lebih kecil dan detailnya samar",
+        explanation: "Berdasarkan prinsip perspektif mata, objek yang jauh tampak lebih kecil dan detailnya tidak sejelas objek yang dekat."
+      },
+      {
+        id: 5,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Pensil yang memiliki tingkat kehitaman yang pekat dan lunak sehingga sangat cocok digunakan untuk membuat arsiran gelap terang adalah...",
+        options: ["Pensil H", "Pensil HB", "Pensil 2B atau 4B", "Pensil warna"],
+        answerText: "Pensil 2B atau 4B",
+        explanation: "Pensil berkode B (Black) seperti 2B, 4B, atau 6B bersifat lunak dan menghasilkan goresan hitam pekat untuk arsiran gelap terang."
+      },
+      {
+        id: 6,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Langkah pertama yang harus dilakukan sebelum membuat sketsa rumah tetangga di lingkungan sekitar adalah...",
+        options: [
+          "Mewarnai kertas gambar",
+          "Mengamati objek rumah dan lingkungan secara langsung",
+          "Menebalkan garis dengan spidol",
+          "Menghapus seluruh kertas"
+        ],
+        answerText: "Mengamati objek rumah dan lingkungan secara langsung",
+        explanation: "Pengamatan langsung (observasi) adalah tahap pertama agar kita mengenali bentuk atap, dinding, pintu, dan suasana sekitar rumah."
+      },
+      {
+        id: 7,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: SVG_ILLUSTRATIONS.sketsaRumah,
+        question: "Perhatikan gambar berikut! Teknik menggambar rancangan garis tipis pada gambar di atas disebut...",
+        options: ["Lukisan cat minyak", "Sketsa", "Mozaik", "Patung"],
+        answerText: "Sketsa",
+        explanation: "Gambar tersebut menunjukkan goresan garis tipis awal yang membentuk rancangan rumah dan pohon, yang disebut sketsa."
+      },
+      {
+        id: 8,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Garis yang berkesan kaku, tegas, dan kokoh dalam menggambar bangunan rumah adalah...",
+        options: ["Garis bergelombang", "Garis lengkung", "Garis lurus vertikal dan horizontal", "Garis spiral"],
+        answerText: "Garis lurus vertikal dan horizontal",
+        explanation: "Garis lurus vertikal (tegak) dan horizontal (mendatar) memberikan kesan kuat, tegas, dan kokoh pada tembok maupun tiang rumah."
+      },
+      {
+        id: 9,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Kesan permukaan suatu benda yang dapat dirasakan melalui indra peraba maupun penglihatan disebut...",
+        options: ["Tekstur", "Gelap terang", "Komposisi", "Proporsi"],
+        answerText: "Tekstur",
+        explanation: "Tekstur adalah nilai raba atau kesan permukaan benda (seperti kasar pada batang pohon atau halus pada kaca jendela)."
+      },
+      {
+        id: 10,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Perbandingan ukuran antara bagian yang satu dengan bagian yang lain pada objek gambar agar terlihat wajar dan harmonis disebut...",
+        options: ["Perspektif", "Proporsi", "Gradasi", "Siluet"],
+        answerText: "Proporsi",
+        explanation: "Proporsi mengatur kesebandingan ukuran antarbagian, misalnya ukuran pintu tidak lebih besar daripada tinggi dinding rumah."
+      },
+      {
+        id: 11,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Unsur seni rupa yang memberikan kesan volume, kedalaman, dan tiga dimensi pada gambar sketsa adalah...",
+        options: ["Titik", "Gelap terang (arsiran)", "Garis putus-putus", "Bidang datar"],
+        answerText: "Gelap terang (arsiran)",
+        explanation: "Perbedaan gelap dan terang akibat cahaya membuat gambar datar terlihat memiliki volume/ruang tiga dimensi."
+      },
+      {
+        id: 12,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Warna pokok yang tidak dapat dihasilkan dari pencampuran warna lain disebut warna primer, yaitu...",
+        options: ["Hijau, ungu, oranye", "Merah, kuning, biru", "Hitam, putih, abu-abu", "Cokelat, merah muda, nila"],
+        answerText: "Merah, kuning, biru",
+        explanation: "Warna primer (utama) dalam seni rupa terdiri dari tiga warna dasar: merah, kuning, dan biru."
+      },
+      {
+        id: 13,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Jika warna merah dicampur dengan warna kuning dalam jumlah yang seimbang, maka akan menghasilkan warna sekunder yaitu...",
+        options: ["Hijau", "Ungu", "Oranye (jingga)", "Cokelat"],
+        answerText: "Oranye (jingga)",
+        explanation: "Pencampuran dua warna primer merah + kuning menghasilkan warna sekunder oranye (jingga)."
+      },
+      {
+        id: 14,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: SVG_ILLUSTRATIONS.perspektifJalan,
+        question: "Perhatikan gambar berikut! Prinsip menggambar yang membuat benda jauh tampak kecil dan benda dekat tampak besar disebut...",
+        options: ["Perspektif", "Dekoratif", "Abstrak", "Karikatur"],
+        answerText: "Perspektif",
+        explanation: "Perspektif adalah cara menggambar objek berdasarkan sudut pandang mata sehingga tercipta kesan ruang jauh-dekat."
+      },
+      {
+        id: 15,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Saat membuat garis sketsa awal, sebaiknya kita menekan pensil dengan...",
+        options: [
+          "Sangat kuat agar tidak hilang",
+          "Tipis dan ringan agar mudah dihapus jika salah",
+          "Menggunakan spidol permanen",
+          "Menggunakan penggaris besi secara keras"
+        ],
+        answerText: "Tipis dan ringan agar mudah dihapus jika salah",
+        explanation: "Goresan tipis memudahkan perbaikan bentuk tanpa meninggalkan bekas goresan atau merusak kertas gambar."
+      },
+      {
+        id: 16,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Berikut ini yang merupakan contoh bentuk geometris pada bagian-bagian rumah adalah...",
+        options: [
+          "Awan dan pepohonan",
+          "Atap segitiga dan pintu persegi panjang",
+          "Air sungai yang mengalir",
+          "Asap cerobong"
+        ],
+        answerText: "Atap segitiga dan pintu persegi panjang",
+        explanation: "Bentuk geometris memiliki ukuran teratur dan bersudut jelas seperti segitiga, persegi, dan persegi panjang."
+      },
+      {
+        id: 17,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Mengapa sampah plastik sangat berbahaya bagi kelestarian lingkungan jika dibuang sembarangan?",
+        options: [
+          "Karena mudah membusuk dalam sehari",
+          "Karena sangat sulit terurai oleh tanah hingga ratusan tahun",
+          "Karena menyuburkan tanaman liar",
+          "Karena mudah larut dalam air hujan"
+        ],
+        answerText: "Karena sangat sulit terurai oleh tanah hingga ratusan tahun",
+        explanation: "Limbah plastik memerlukan waktu puluhan hingga ratusan tahun untuk terurai sehingga dapat mencemari tanah dan ekosistem."
+      },
+      {
+        id: 18,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Upaya mengolah kembali sampah plastik bekas menjadi barang baru yang bermanfaat dan memiliki nilai seni disebut...",
+        options: [
+          "Reduce (mengurangi)",
+          "Reuse (menggunakan kembali)",
+          "Recycle (mendaur ulang)",
+          "Replace (mengganti)"
+        ],
+        answerText: "Recycle (mendaur ulang)",
+        explanation: "Recycle adalah proses mendaur ulang limbah bekas menjadi produk baru yang berguna dan bernilai estetis."
+      },
+      {
+        id: 19,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Langkah paling awal yang wajib dilakukan terhadap botol plastik bekas sebelum diolah menjadi karya kerajinan adalah...",
+        options: [
+          "Langsung mengecatnya dengan cat minyak",
+          "Mencuci hingga bersih dan mengeringkannya",
+          "Membakarnya agar lunak",
+          "Memotongnya menjadi serpihan kecil"
+        ],
+        answerText: "Mencuci hingga bersih dan mengeringkannya",
+        explanation: "Botol bekas harus dicuci bersih dan dikeringkan terlebih dahulu agar higienis, bebas bau, dan mudah direkatkan/dicat."
+      },
+      {
+        id: 20,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: SVG_ILLUSTRATIONS.tempatPensilBotol,
+        question: "Perhatikan gambar berikut! Bahan utama yang digunakan untuk membuat karya kerajinan pada gambar tersebut adalah...",
+        options: ["Kertas karton", "Botol plastik bekas", "Tanah liat", "Kayu bekas"],
+        answerText: "Botol plastik bekas",
+        explanation: "Tempat pensil karakter pada gambar dibuat dari bagian badan botol plastik bekas yang dipotong dan dihias."
+      },
+      {
+        id: 21,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Karya seni rupa yang memiliki ukuran panjang, lebar, dan tinggi (volume) sehingga dapat dilihat dari berbagai arah disebut karya seni rupa...",
+        options: ["Satu dimensi", "Dua dimensi", "Tiga dimensi", "Multi dimensi"],
+        answerText: "Tiga dimensi",
+        explanation: "Karya seni rupa 3 dimensi (3D) memiliki panjang, lebar, tinggi, dan menempati ruang sehingga bisa dilihat dari segala sisi."
+      },
+      {
+        id: 22,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Berikut ini yang termasuk karya seni rupa tiga dimensi hasil daur ulang plastik adalah...",
+        options: [
+          "Lukisan pemandangan di kanvas",
+          "Vas bunga dan celengan dari botol plastik",
+          "Gambar sketsa rumah di kertas",
+          "Poster hemat energi"
+        ],
+        answerText: "Vas bunga dan celengan dari botol plastik",
+        explanation: "Vas bunga dan celengan memiliki ruang/volume (panjang, lebar, tinggi) sehingga termasuk karya seni rupa 3 dimensi."
+      },
+      {
+        id: 23,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Alat yang digunakan untuk merekatkan potongan plastik bekas dengan kuat dan cepat kering saat membuat kerajinan adalah...",
+        options: ["Lem kertas (stick)", "Lem tembak (glue gun)", "Selotip kertas tipis", "Lem kanji"],
+        answerText: "Lem tembak (glue gun)",
+        explanation: "Lem tembak (hot glue gun) mampu melelehkan lem plastik sehingga merekat kuat pada permukaan botol atau tutup plastik."
+      },
+      {
+        id: 24,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Saat menggunakan alat tajam seperti cutter atau gunting untuk memotong botol plastik yang keras, sikap siswa yang tepat adalah...",
+        options: [
+          "Bercanda dengan teman sebangku",
+          "Berhati-hati dan meminta pendampingan guru/orang tua",
+          "Memotong dengan tergesa-gesa",
+          "Mengarahkan ujung gunting ke arah teman"
+        ],
+        answerText: "Berhati-hati dan meminta pendampingan guru/orang tua",
+        explanation: "Keselamatan kerja sangat penting; gunakan benda tajam dengan fokus, hati-hati, dan di bawah bimbingan guru atau orang tua."
+      },
+      {
+        id: 25,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Tutup botol plastik bekas yang berwarna-warni dapat dimanfaatkan untuk membuat karya seni rupa dua dimensi dengan teknik menempel yang disebut...",
+        options: ["Mozaik", "Ukiran", "Anyaman bambu", "Pahatan"],
+        answerText: "Mozaik",
+        explanation: "Mozaik adalah teknik menciptakan gambar dengan menyusun dan menempelkan kepingan bahan berwarna (seperti tutup botol)."
+      },
+      {
+        id: 26,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: SVG_ILLUSTRATIONS.bungaSedotan,
+        question: "Perhatikan gambar berikut! Alat dan bahan yang digunakan untuk membuat kelopak bunga pada gambar adalah...",
+        options: [
+          "Tanah liat dan butsir",
+          "Sedotan plastik dan gunting",
+          "Kain flanel dan jarum",
+          "Daun kering dan lem kayu"
+        ],
+        answerText: "Sedotan plastik dan gunting",
+        explanation: "Kelopak bunga warna-warni tersebut dibuat dari sedotan plastik yang digunting dan dibentuk menyerupai bunga."
+      },
+      {
+        id: 27,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Tujuan memberikan warna atau hiasan tambahan pada kerajinan tempat pensil dari botol bekas adalah...",
+        options: [
+          "Agar botol menjadi lebih berat",
+          "Meningkatkan nilai keindahan (estetika) dan daya tarik karya",
+          "Menutupi seluruh lubang tempat pensil",
+          "Agar plastik cepat hancur"
+        ],
+        answerText: "Meningkatkan nilai keindahan (estetika) dan daya tarik karya",
+        explanation: "Pewarnaan dan hiasan memperindah tampilan karya sehingga memiliki nilai seni (estetika) dan menarik dipandang."
+      },
+      {
+        id: 28,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Berikut ini yang BUKAN merupakan contoh limbah plastik yang sering dimanfaatkan untuk kerajinan di sekolah adalah...",
+        options: [
+          "Botol air mineral bekas",
+          "Sedotan minuman",
+          "Gelas plastik kemasan",
+          "Kulit pisang dan daun basah"
+        ],
+        answerText: "Kulit pisang dan daun basah",
+        explanation: "Kulit pisang dan daun basah merupakan sampah organik (mudah membusuk), bukan limbah plastik."
+      },
+      {
+        id: 29,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Sikap yang baik saat melihat hasil karya seni rupa milik teman yang masih memiliki kekurangan adalah...",
+        options: [
+          "Mengejek dan menertawakannya",
+          "Menghargai usahanya dan memberikan saran yang sopan",
+          "Merusak karya tersebut",
+          "Membanding-bandingkannya secara kasar"
+        ],
+        answerText: "Menghargai usahanya dan memberikan saran yang sopan",
+        explanation: "Dalam berapresiasi seni, kita harus menghargai proses kreatif teman dan menyampaikan masukan dengan santun."
+      },
+      {
+        id: 30,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Kegiatan mengamati, menikmati, dan memberikan penilaian atau penghargaan terhadap suatu karya seni disebut...",
+        options: ["Eksploitasi seni", "Apresiasi seni", "Produksi massal", "Distribusi seni"],
+        answerText: "Apresiasi seni",
+        explanation: "Apresiasi seni adalah aktivitas mengenali, memahami, menikmati, dan menghargai nilai keindahan suatu karya seni."
+      },
+      {
+        id: 31,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Dalam menggambar sketsa, teknik memberi goresan garis-garis sejajar atau menyilang untuk menciptakan kesan gelap terang disebut teknik...",
+        options: ["Dussel", "Pointilis", "Arsir", "Blok (siluet)"],
+        answerText: "Arsir",
+        explanation: "Teknik arsir menggunakan goresan garis sejajar atau menyilang yang diatur kerapatannya untuk membentuk bayangan gelap terang."
+      },
+      {
+        id: 32,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Bagian gambar sketsa yang terkena cahaya matahari secara langsung akan tampak lebih...",
+        options: [
+          "Gelap dan pekat",
+          "Terang (arsiran tipis atau dibiarkan putih)",
+          "Hitam legam",
+          "Kabur"
+        ],
+        answerText: "Terang (arsiran tipis atau dibiarkan putih)",
+        explanation: "Sisi objek yang menghadap sumber cahaya akan terlihat terang, sedangkan sisi sebaliknya akan gelap berbayang."
+      },
+      {
+        id: 33,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Susunan atau tata letak objek-objek dalam bidang gambar agar terlihat seimbang dan enak dipandang disebut...",
+        options: ["Komposisi", "Tekstur", "Perspektif", "Anatomi"],
+        answerText: "Komposisi",
+        explanation: "Komposisi adalah pengaturan letak unsur-unsur gambar pada bidang kertas sehingga tercipta keseimbangan dan kesatuan."
+      },
+      {
+        id: 34,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: SVG_ILLUSTRATIONS.celenganBotol,
+        question: "Perhatikan gambar berikut! Fungsi utama dari karya kerajinan daur ulang pada gambar adalah sebagai...",
+        options: [
+          "Hiasan dinding",
+          "Tempat menabung (celengan)",
+          "Wadah air minum panas",
+          "Alat musik tiup"
+        ],
+        answerText: "Tempat menabung (celengan)",
+        explanation: "Karya pada gambar memiliki lubang koin di bagian atas badan botol, sehingga berfungsi sebagai celengan (tempat menabung)."
+      },
+      {
+        id: 35,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Jenis cat yang paling cocok digunakan untuk mewarnai permukaan botol plastik agar tidak mudah luntur terkena air adalah...",
+        options: [
+          "Cat air biasa",
+          "Cat akrilik atau cat semprot (piloks)",
+          "Pensil warna kayu",
+          "Kapur tulis"
+        ],
+        answerText: "Cat akrilik atau cat semprot (piloks)",
+        explanation: "Cat akrilik dan cat semprot (piloks) memiliki daya rekat kuat pada plastik serta tahan air setelah kering."
+      },
+      {
+        id: 36,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Mengurangi penggunaan kantong plastik sekali pakai dengan membawa tas belanja sendiri dari rumah merupakan penerapan prinsip...",
+        options: ["Recycle", "Reuse", "Reduce", "Rebuild"],
+        answerText: "Reduce",
+        explanation: "Reduce berarti mengurangi timbulan sampah sejak awal dengan membatasi pemakaian barang sekali pakai."
+      },
+      {
+        id: 37,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Menggunakan kembali botol minum plastik yang masih layak pakai berulang kali disebut...",
+        options: ["Reduce", "Reuse", "Recycle", "Repair"],
+        answerText: "Reuse",
+        explanation: "Reuse berarti memakai ulang barang yang masih berfungsi baik tanpa langsung membuangnya menjadi sampah."
+      },
+      {
+        id: 38,
+        bab: "Bab 2: Daur Ulang Plastik",
+        illustration: null,
+        question: "Setelah selesai membuat karya kerajinan dari plastik bekas di kelas, hal yang harus dilakukan oleh siswa adalah...",
+        options: [
+          "Meninggalkan potongan plastik di lantai kelas",
+          "Membersihkan sisa potongan sampah dan merapikan alat",
+          "Membuang sisa plastik ke laci meja teman",
+          "Pulang tanpa merapikan meja"
+        ],
+        answerText: "Membersihkan sisa potongan sampah dan merapikan alat",
+        explanation: "Menjaga kebersihan ruang kelas dan merapikan alat setelah berkarya merupakan wujud tanggung jawab dan peduli lingkungan."
+      },
+      {
+        id: 39,
+        bab: "Bab 1: Sketsa & Lingkungan",
+        illustration: null,
+        question: "Garis lengkung dan bergelombang dalam menggambar pemandangan lingkungan sekitar biasanya digunakan untuk menggambar objek...",
+        options: [
+          "Dinding tembok rumah",
+          "Awan, mahkota pohon, dan aliran air",
+          "Tiang listrik",
+          "Kaca jendela persegi"
+        ],
+        answerText: "Awan, mahkota pohon, dan aliran air",
+        explanation: "Garis lengkung dan bergelombang berkesan luwes dan alami sehingga cocok untuk menggambar awan, dedaunan pohon, dan air."
+      },
+      {
+        id: 40,
+        bab: "Bab 1 & 2: Refleksi Seni Rupa",
+        illustration: null,
+        question: "Manfaat utama mempelajari seni rupa bagi siswa kelas 4 sekolah dasar adalah...",
+        options: [
+          "Melatih kreativitas, kepekaan estetika, dan kepedulian terhadap lingkungan",
+          "Membuat siswa malas belajar pelajaran lain",
+          "Menghabiskan banyak biaya untuk membeli alat mahal",
+          "Menghafal rumus matematika"
+        ],
+        answerText: "Melatih kreativitas, kepekaan estetika, dan kepedulian terhadap lingkungan",
+        explanation: "Pembelajaran Seni Rupa menumbuhkan daya cipta (kreativitas), rasa keindahan (estetika), serta kepedulian mengolah lingkungan."
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY_VISITORS = 'fauzi_lms_senirupa4_visitors_v1';
+    const STORAGE_KEY_SESSION  = 'fauzi_lms_senirupa4_session_v1';
+    const TEACHER_PASSWORD     = 'SDI 1028';
+
+    let currentStudent = null;
+    let activeTeacherSchool = '';
+    let activeQuiz = [];
+    let userAnswers = {}; // { questionIndex: selectedOptionText }
+    let currentQuestionIdx = 0;
+    let quizTimerInterval = null;
+    const QUIZ_DURATION_SECONDS = 120 * 60; // 120 Menit (7200 detik)
+    let timeRemainingSeconds = QUIZ_DURATION_SECONDS;
+
+    // =========================================================================
+    // 4. UTILITAS UI (TOAST, CONFIRM MODAL, FULLSCREEN)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'border-emerald-400/50 bg-navy-900/95 text-emerald-300',
+        error: 'border-rose-400/50 bg-navy-900/95 text-rose-300',
+        info: 'border-cyan-400/50 bg-navy-900/95 text-cyan-300'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-cyan-400'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function showConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const btnOk = document.getElementById('confirm-ok');
+      const btnCancel = document.getElementById('confirm-cancel');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        btnOk.onclick = null;
+        btnCancel.onclick = null;
+      };
+
+      btnCancel.onclick = cleanup;
+      btnOk.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('Mode layar penuh tidak didukung browser ini.', 'info');
+        });
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // 5. MANAJEMEN DATA KUNJUNGAN & LOGIN SISWA
+    // =========================================================================
+    function getVisitors() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_VISITORS)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveVisitors(list) {
+      localStorage.setItem(STORAGE_KEY_VISITORS, JSON.stringify(list));
+      populateSchoolSuggestions();
+    }
+
+    function normalizeSchoolName(raw) {
+      return String(raw || '').trim().replace(/\s+/g, ' ');
+    }
+
+    function populateSchoolSuggestions() {
+      const datalist = document.getElementById('school-suggestions');
+      if (!datalist) return;
+      const visitors = getVisitors();
+      const uniqueSchools = [...new Set(visitors.map(v => normalizeSchoolName(v.school)).filter(Boolean))];
+      datalist.innerHTML = uniqueSchools.map(s => `<option value="${escapeHTML(s)}"></option>`).join('');
+    }
+
+    function getPredicateLabel(score) {
+      if (score === null || score === undefined) return '-';
+      const num = Number(score);
+      if (num >= 90) return 'Sangat Baik (A)';
+      if (num >= 75) return 'Baik (B)';
+      if (num >= 60) return 'Cukup (C)';
+      return 'Perlu Bimbingan (D)';
+    }
+
+    function formatDateTimeID(dateObj) {
+      return new Intl.DateTimeFormat('id-ID', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      }).format(dateObj);
+    }
+
+    // Handle Submit Form Login Siswa
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const school = normalizeSchoolName(document.getElementById('input-school').value);
+      const name = document.getElementById('input-name').value.trim().replace(/\s+/g, ' ');
+      const studentClass = document.getElementById('input-class').value;
+
+      if (!school || !name) {
+        showToast('Mohon isi Nama Sekolah dan Nama Lengkap Siswa!', 'error');
+        return;
+      }
+
+      const visitId = 'VIS-' + Date.now();
+      const sessionData = {
+        visitId,
+        name,
+        school,
+        studentClass,
+        visitTime: formatDateTimeID(new Date()),
+        score: null
+      };
+
+      const visitors = getVisitors();
+      visitors.unshift(sessionData);
+      saveVisitors(visitors);
+
+      currentStudent = sessionData;
+      localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sessionData));
+
+      enterDashboard();
+      showToast(`Selamat datang, ${name}!`, 'success');
+    });
+
+    function enterDashboard() {
+      if (!currentStudent) return;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('teacher-portal-screen').classList.add('hidden');
+      document.getElementById('teacher-portal-screen').classList.remove('flex');
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('app-shell').classList.add('flex');
+
+      document.getElementById('nav-student-name').textContent = currentStudent.name;
+      document.getElementById('nav-student-meta').textContent = `${currentStudent.studentClass} • ${currentStudent.school}`;
+      document.getElementById('nav-avatar').textContent = currentStudent.name.charAt(0).toUpperCase();
+      document.getElementById('mobile-student-name').textContent = currentStudent.name;
+      document.getElementById('mobile-student-school').textContent = currentStudent.school;
+
+      renderMyStudentResult();
+    }
+
+    function logoutStudent() {
+      showConfirm(
+        'Ganti Siswa / Keluar',
+        'Apakah kamu ingin keluar dan kembali ke halaman masuk siswa?',
+        () => {
+          if (quizTimerInterval) clearInterval(quizTimerInterval);
+          localStorage.removeItem(STORAGE_KEY_SESSION);
+          currentStudent = null;
+          document.getElementById('app-shell').classList.add('hidden');
+          document.getElementById('app-shell').classList.remove('flex');
+          document.getElementById('login-screen').classList.remove('hidden');
+          document.getElementById('input-name').value = '';
+          populateSchoolSuggestions();
+        }
+      );
+    }
+
+    // =========================================================================
+    // 5B. PORTAL GURU (LOGIN PASSWORD SDI 1028 & REKAP SEKOLAH)
+    // =========================================================================
+    function openTeacherLoginModal() {
+      populateSchoolSuggestions();
+      const modal = document.getElementById('teacher-login-modal');
+      const errBox = document.getElementById('teacher-login-error');
+      errBox.classList.add('hidden');
+      document.getElementById('teacher-password-input').value = '';
+      if (activeTeacherSchool) {
+        document.getElementById('teacher-school-input').value = activeTeacherSchool;
+      } else if (currentStudent && currentStudent.school) {
+        document.getElementById('teacher-school-input').value = currentStudent.school;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('teacher-school-input').focus(), 100);
+    }
+
+    function closeTeacherLoginModal() {
+      const modal = document.getElementById('teacher-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleTeacherPasswordVisibility() {
+      const input = document.getElementById('teacher-password-input');
+      const icon = document.getElementById('teacher-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    document.getElementById('teacher-login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const schoolVal = normalizeSchoolName(document.getElementById('teacher-school-input').value);
+      const passVal = document.getElementById('teacher-password-input').value.trim();
+      const errBox = document.getElementById('teacher-login-error');
+      const errText = document.getElementById('teacher-login-error-text');
+
+      if (!schoolVal) {
+        errText.textContent = 'Nama Sekolah wajib diisi terlebih dahulu.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (passVal !== TEACHER_PASSWORD) {
+        errText.textContent = 'Password salah! Silakan periksa kembali password guru Anda.';
+        errBox.classList.remove('hidden');
+        showToast('Password Portal Guru tidak sesuai.', 'error');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      activeTeacherSchool = schoolVal;
+      closeTeacherLoginModal();
+      openTeacherPortalDashboard();
+      showToast(`Berhasil masuk Portal Guru — ${activeTeacherSchool}`, 'success');
+    });
+
+    function openTeacherPortalDashboard() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('flex');
+
+      const portal = document.getElementById('teacher-portal-screen');
+      portal.classList.remove('hidden');
+      portal.classList.add('flex');
+
+      document.getElementById('teacher-show-all-schools').checked = false;
+      document.getElementById('teacher-search-input').value = '';
+      document.getElementById('teacher-status-filter').value = 'all';
+
+      renderTeacherPortalTable();
+    }
+
+    function switchTeacherSchool() {
+      openTeacherLoginModal();
+    }
+
+    function logoutTeacherPortal() {
+      const portal = document.getElementById('teacher-portal-screen');
+      portal.classList.add('hidden');
+      portal.classList.remove('flex');
+
+      if (currentStudent) {
+        enterDashboard();
+      } else {
+        document.getElementById('login-screen').classList.remove('hidden');
+      }
+      showToast('Keluar dari Portal Guru.', 'info');
+    }
+
+    function getFilteredTeacherRecords() {
+      const visitors = getVisitors();
+      const showAll = document.getElementById('teacher-show-all-schools')?.checked || false;
+      const targetSchoolLower = activeTeacherSchool.toLowerCase();
+
+      return visitors.filter(v => {
+        if (showAll) return true;
+        return normalizeSchoolName(v.school).toLowerCase().includes(targetSchoolLower);
+      });
+    }
+
+    function renderTeacherPortalTable() {
+      const showAll = document.getElementById('teacher-show-all-schools')?.checked || false;
+      const headerSchoolLabel = showAll ? 'Semua Sekolah Tercatat' : activeTeacherSchool;
+
+      document.getElementById('teacher-header-school').textContent = `Sekolah Dipantau: ${headerSchoolLabel}`;
+      document.getElementById('teacher-report-title').textContent = `Laporan Kunjungan & Nilai Siswa — ${headerSchoolLabel}`;
+
+      const schoolRecords = getFilteredTeacherRecords();
+      const uniqueStudents = new Set(schoolRecords.map(r => `${r.name.toLowerCase()}|${r.studentClass.toLowerCase()}`));
+      const completedExams = schoolRecords.filter(r => r.score !== null && r.score !== undefined);
+      const avgScore = completedExams.length > 0
+        ? Math.round(completedExams.reduce((sum, item) => sum + Number(item.score), 0) / completedExams.length)
+        : 0;
+
+      document.getElementById('t-stat-visits').textContent = schoolRecords.length;
+      document.getElementById('t-stat-unique').textContent = uniqueStudents.size;
+      document.getElementById('t-stat-done').textContent = completedExams.length;
+      document.getElementById('t-stat-avg').textContent = avgScore;
+
+      const keyword = (document.getElementById('teacher-search-input')?.value || '').toLowerCase().trim();
+      const statusFilter = document.getElementById('teacher-status-filter')?.value || 'all';
+
+      const displayList = schoolRecords.filter(item => {
+        const matchKeyword =
+          item.name.toLowerCase().includes(keyword) ||
+          item.studentClass.toLowerCase().includes(keyword) ||
+          item.school.toLowerCase().includes(keyword);
+
+        const isDone = item.score !== null && item.score !== undefined;
+        const matchStatus =
+          statusFilter === 'all' ||
+          (statusFilter === 'done' && isDone) ||
+          (statusFilter === 'pending' && !isDone);
+
+        return matchKeyword && matchStatus;
+      });
+
+      const tbody = document.getElementById('teacher-report-tbody');
+      if (displayList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="p-8 text-center text-slate-400">
+              <i class="fa-solid fa-folder-open text-2xl text-slate-500 mb-2 block"></i>
+              Belum ada data kunjungan siswa untuk <strong>${escapeHTML(headerSchoolLabel)}</strong>.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = displayList.map((v, idx) => {
+        const isDone = v.score !== null && v.score !== undefined;
+        return `
+          <tr class="hover:bg-white/5 transition">
+            <td class="p-3.5">${idx + 1}</td>
+            <td class="p-3.5 font-bold text-white">${escapeHTML(v.name)}</td>
+            <td class="p-3.5 text-cyan-300 font-semibold">${escapeHTML(v.studentClass)}</td>
+            <td class="p-3.5 text-slate-300">${escapeHTML(v.school)}</td>
+            <td class="p-3.5 text-slate-400">${escapeHTML(v.visitTime)}</td>
+            <td class="p-3.5 text-center">
+              ${isDone
+                ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">Sudah Ujian</span>`
+                : `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-semibold">Belum Ujian</span>`}
+            </td>
+            <td class="p-3.5 text-center">
+              ${isDone
+                ? `<span class="px-3 py-1 rounded-xl bg-cyan-500/20 text-cyan-300 font-extrabold border border-cyan-500/30">${v.score} / 100</span>`
+                : `<span class="text-slate-500 text-xs">Belum Ujian</span>`}
+            </td>
+            <td class="p-3.5 text-center text-xs font-semibold text-slate-300">
+              ${isDone ? getPredicateLabel(v.score) : '-'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportTeacherCSV() {
+      const records = getFilteredTeacherRecords();
+      if (records.length === 0) {
+        showToast('Tidak ada data kunjungan siswa untuk diekspor.', 'error');
+        return;
+      }
+
+      const showAll = document.getElementById('teacher-show-all-schools')?.checked || false;
+      const slugSchool = (showAll ? 'semua_sekolah' : activeTeacherSchool)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '');
+
+      const headers = ['No', 'Nama Lengkap Siswa', 'Kelas', 'Nama Sekolah', 'Waktu Kunjungan', 'Status ASAS', 'Nilai / Skor', 'Predikat'];
+      const rows = records.map((v, idx) => {
+        const isDone = v.score !== null && v.score !== undefined;
+        return [
+          idx + 1,
+          `"${v.name.replace(/"/g, '""')}"`,
+          `"${v.studentClass}"`,
+          `"${v.school.replace(/"/g, '""')}"`,
+          `"${v.visitTime}"`,
+          isDone ? 'Sudah Ujian' : 'Belum Ujian',
+          isDone ? `${v.score}` : 'Belum Ujian',
+          `"${isDone ? getPredicateLabel(v.score) : '-'}"`
+        ];
+      });
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `laporan_guru_${slugSchool || 'sekolah'}_gesit_muji_rahayu_lms.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('File CSV Laporan Guru berhasil diunduh!', 'success');
+    }
+
+    function seedDemoDataForTeacher() {
+      const schoolName = activeTeacherSchool || 'SDN 1 Pengaron';
+      const nowStr = formatDateTimeID(new Date());
+      const demoEntries = [
+        { visitId: 'DEMO-' + (Date.now() + 1), name: 'Ahmad Fauzan', school: schoolName, studentClass: 'Kelas 4A', visitTime: nowStr, score: 92 },
+        { visitId: 'DEMO-' + (Date.now() + 2), name: 'Siti Nurhaliza', school: schoolName, studentClass: 'Kelas 4A', visitTime: nowStr, score: 85 },
+        { visitId: 'DEMO-' + (Date.now() + 3), name: 'Budi Santoso', school: schoolName, studentClass: 'Kelas 4B', visitTime: nowStr, score: null }
+      ];
+      const visitors = getVisitors();
+      saveVisitors([...demoEntries, ...visitors]);
+      renderTeacherPortalTable();
+      showToast(`3 data contoh ditambahkan untuk ${schoolName}.`, 'success');
+    }
+
+    function confirmClearTeacherSchoolData() {
+      const showAll = document.getElementById('teacher-show-all-schools')?.checked || false;
+      const targetLabel = showAll ? 'SEMUA SEKOLAH' : activeTeacherSchool;
+      showConfirm(
+        'Hapus Riwayat Kunjungan',
+        `Apakah Anda yakin ingin menghapus seluruh riwayat kunjungan dan nilai siswa untuk "${targetLabel}"? Tindakan ini tidak dapat dibatalkan.`,
+        () => {
+          const visitors = getVisitors();
+          if (showAll) {
+            saveVisitors([]);
+          } else {
+            const targetLower = activeTeacherSchool.toLowerCase();
+            const remaining = visitors.filter(v => !normalizeSchoolName(v.school).toLowerCase().includes(targetLower));
+            saveVisitors(remaining);
+          }
+          renderTeacherPortalTable();
+          showToast(`Riwayat kunjungan untuk ${targetLabel} telah dihapus.`, 'info');
+        }
+      );
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // =========================================================================
+    // 6. NAVIGASI TAB UTAMA
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm flex items-center gap-2 transition bg-navy-900/70 text-slate-300 hover:text-white border border-white/10';
+      });
+
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.className = 'tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition bg-gradient-to-r from-accent-orange to-accent-amber text-navy-950 shadow-md';
+      }
+
+      if (tabId === 'tab-3d') {
+        initThreeJS();
+        resizeSketchCanvas();
+      }
+      if (tabId === 'tab-laporan') {
+        renderMyStudentResult();
+      }
+    }
+
+    // =========================================================================
+    // 7. LOGIKA LATIHAN SOAL ASAS (40 SOAL ACAK, TIMER 120 MENIT, & PENILAIAN)
+    // =========================================================================
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function formatTimerMMSS(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startQuizTimer() {
+      if (quizTimerInterval) clearInterval(quizTimerInterval);
+      timeRemainingSeconds = QUIZ_DURATION_SECONDS;
+      document.getElementById('quiz-timer').textContent = formatTimerMMSS(timeRemainingSeconds);
+
+      quizTimerInterval = setInterval(() => {
+        timeRemainingSeconds--;
+        if (timeRemainingSeconds < 0) timeRemainingSeconds = 0;
+        document.getElementById('quiz-timer').textContent = formatTimerMMSS(timeRemainingSeconds);
+
+        if (timeRemainingSeconds <= 0) {
+          clearInterval(quizTimerInterval);
+          showToast('Waktu pengerjaan 120 menit telah habis! Jawaban dikumpulkan otomatis.', 'info');
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function startQuiz() {
+      // Acak urutan 40 soal sekaligus acak urutan opsi jawaban A, B, C, D
+      activeQuiz = shuffleArray(MASTER_QUESTIONS).map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+
+      userAnswers = {};
+      currentQuestionIdx = 0;
+
+      document.getElementById('quiz-intro-card').classList.add('hidden');
+      document.getElementById('quiz-result-area').classList.add('hidden');
+      const activeArea = document.getElementById('quiz-active-area');
+      activeArea.classList.remove('hidden');
+      activeArea.classList.add('grid');
+
+      renderQuestionNumberGrid();
+      renderCurrentQuestion();
+      startQuizTimer();
+      showToast('Latihan ASAS dimulai! Waktu pengerjaan 120 menit.', 'success');
+    }
+
+    function renderQuestionNumberGrid() {
+      const grid = document.getElementById('q-number-grid');
+      if (!grid) return;
+      grid.innerHTML = activeQuiz.map((_, idx) => {
+        const isCurrent = idx === currentQuestionIdx;
+        const isAnswered = userAnswers[idx] !== undefined;
+        let btnClass = 'bg-navy-800 text-slate-300 border border-white/10 hover:border-cyan-400';
+        if (isAnswered) {
+          btnClass = 'bg-emerald-500 text-navy-950 font-extrabold border border-emerald-400';
+        }
+        if (isCurrent) {
+          btnClass += ' ring-2 ring-amber-400 ring-offset-1 ring-offset-navy-950';
+        }
+        return `<button onclick="goToQuestion(${idx})" class="h-9 rounded-xl text-xs font-bold transition ${btnClass}">${idx + 1}</button>`;
+      }).join('');
+
+      document.getElementById('q-answered-count').textContent = Object.keys(userAnswers).length;
+    }
+
+    function renderCurrentQuestion() {
+      const q = activeQuiz[currentQuestionIdx];
+      if (!q) return;
+
+      document.getElementById('q-current-num').textContent = currentQuestionIdx + 1;
+      document.getElementById('q-category-badge').textContent = q.bab;
+      document.getElementById('q-text').textContent = q.question;
+
+      const illBox = document.getElementById('q-illustration-box');
+      if (q.illustration) {
+        illBox.innerHTML = q.illustration;
+        illBox.classList.remove('hidden');
+      } else {
+        illBox.innerHTML = '';
+        illBox.classList.add('hidden');
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('q-options');
+      optionsContainer.innerHTML = q.shuffledOptions.map((optText, i) => {
+        const isSelected = userAnswers[currentQuestionIdx] === optText;
+        const cardStyle = isSelected
+          ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-md'
+          : 'bg-navy-900/80 border-white/10 text-slate-200 hover:border-cyan-400/50 hover:bg-navy-800/80';
+        const badgeStyle = isSelected
+          ? 'bg-cyan-400 text-navy-950 font-extrabold'
+          : 'bg-navy-800 text-slate-300 font-bold';
+
+        return `
+          <button type="button" onclick="selectOption(${i})"
+            class="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-start gap-3.5 ${cardStyle}">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs sm:text-sm shrink-0 ${badgeStyle}">${letters[i]}</span>
+            <span class="text-xs sm:text-sm leading-relaxed pt-1">${escapeHTML(optText)}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('btn-prev-q').disabled = currentQuestionIdx === 0;
+      document.getElementById('btn-next-q').disabled = currentQuestionIdx === activeQuiz.length - 1;
+    }
+
+    function selectOption(optionIndex) {
+      const q = activeQuiz[currentQuestionIdx];
+      if (!q) return;
+      userAnswers[currentQuestionIdx] = q.shuffledOptions[optionIndex];
+      renderCurrentQuestion();
+      renderQuestionNumberGrid();
+    }
+
+    function goToQuestion(idx) {
+      currentQuestionIdx = idx;
+      renderCurrentQuestion();
+      renderQuestionNumberGrid();
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIdx > 0) {
+        currentQuestionIdx--;
+        renderCurrentQuestion();
+        renderQuestionNumberGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIdx < activeQuiz.length - 1) {
+        currentQuestionIdx++;
+        renderCurrentQuestion();
+        renderQuestionNumberGrid();
+      }
+    }
+
+    function confirmFinishQuiz() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const unanswered = activeQuiz.length - answeredCount;
+      const msg = unanswered > 0
+        ? `Kamu baru menjawab ${answeredCount} dari 40 soal (masih ada ${unanswered} soal belum dijawab). Yakin ingin mengumpulkan jawaban sekarang?`
+        : 'Semua 40 soal telah terjawab! Apakah kamu yakin ingin mengumpulkan dan melihat nilaimu?';
+
+      showConfirm('Kumpulkan Jawaban ASAS', msg, finishQuiz);
+    }
+
+    function finishQuiz() {
+      if (quizTimerInterval) clearInterval(quizTimerInterval);
+
+      let correctCount = 0;
+      activeQuiz.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answerText) {
+          correctCount++;
+        }
+      });
+
+      const wrongCount = activeQuiz.length - correctCount;
+      const score = Math.round((correctCount / activeQuiz.length) * 100);
+
+      // Simpan skor ke sesi siswa & daftar pengunjung di localStorage
+      if (currentStudent) {
+        currentStudent.score = score;
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(currentStudent));
+
+        const visitors = getVisitors();
+        const targetIdx = visitors.findIndex(v => v.visitId === currentStudent.visitId);
+        if (targetIdx !== -1) {
+          visitors[targetIdx].score = score;
+          saveVisitors(visitors);
+        }
+      }
+
+      const activeArea = document.getElementById('quiz-active-area');
+      activeArea.classList.add('hidden');
+      activeArea.classList.remove('grid');
+
+      const resultArea = document.getElementById('quiz-result-area');
+      resultArea.classList.remove('hidden');
+
+      document.getElementById('res-student-name').textContent = currentStudent ? currentStudent.name : 'Siswa';
+      document.getElementById('res-student-school').textContent = currentStudent
+        ? `${currentStudent.school} • ${currentStudent.studentClass}`
+        : 'Kelas 4 SD';
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-correct').textContent = correctCount;
+      document.getElementById('res-wrong').textContent = wrongCount;
+      document.getElementById('res-predicate').textContent = `Predikat: ${getPredicateLabel(score)}`;
+
+      // Render Pembahasan 40 Soal
+      const reviewList = document.getElementById('quiz-review-list');
+      reviewList.innerHTML = activeQuiz.map((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === q.answerText;
+        const borderClass = isCorrect ? 'border-emerald-500/30 bg-emerald-950/20' : 'border-rose-500/30 bg-rose-950/20';
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border ${borderClass} space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${isCorrect ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                Soal #${idx + 1} • ${isCorrect ? 'Benar' : 'Kurang Tepat'}
+              </span>
+              <span class="text-[11px] text-slate-400">${escapeHTML(q.bab)}</span>
+            </div>
+            ${q.illustration ? `<div class="bg-navy-950/80 p-3 rounded-xl flex justify-center">${q.illustration}</div>` : ''}
+            <p class="text-sm font-bold text-white">${escapeHTML(q.question)}</p>
+            <div class="text-xs space-y-1">
+              <p class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+                <strong>Jawaban Kamu:</strong> ${chosen ? escapeHTML(chosen) : '<em>Tidak dijawab</em>'}
+              </p>
+              ${!isCorrect ? `<p class="text-emerald-300"><strong>Jawaban Benar:</strong> ${escapeHTML(q.answerText)}</p>` : ''}
+            </div>
+            <div class="p-3 rounded-xl bg-navy-950/70 border border-white/5 text-xs text-slate-300">
+              <strong class="text-cyan-300"><i class="fa-solid fa-lightbulb mr-1"></i> Pembahasan:</strong> ${escapeHTML(q.explanation)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderMyStudentResult();
+      showToast(`Ujian selesai! Skor kamu: ${score}`, 'success');
+    }
+
+    // =========================================================================
+    // 8. KARTU HASIL BELAJAR SISWA AKTIF (PRIVASI ANTAR SISWA)
+    // =========================================================================
+    function renderMyStudentResult() {
+      if (!currentStudent) return;
+
+      document.getElementById('my-profile-name').textContent = currentStudent.name;
+      document.getElementById('my-profile-school').textContent = `${currentStudent.studentClass} • ${currentStudent.school}`;
+      document.getElementById('my-profile-time').textContent = `Waktu Masuk: ${currentStudent.visitTime}`;
+
+      const visitors = getVisitors();
+      const myRecords = visitors.filter(
+        v => v.name.toLowerCase() === currentStudent.name.toLowerCase() &&
+             v.school.toLowerCase() === currentStudent.school.toLowerCase()
+      );
+
+      const isDone = currentStudent.score !== null && currentStudent.score !== undefined;
+      document.getElementById('my-exam-status').textContent = isDone ? 'Sudah Dikerjakan' : 'Belum Dikerjakan';
+      document.getElementById('my-exam-score').textContent = isDone ? `${currentStudent.score} / 100` : '-';
+      document.getElementById('my-exam-predicate').textContent = isDone
+        ? `Predikat: ${getPredicateLabel(currentStudent.score)}`
+        : 'Silakan kerjakan Latihan ASAS (40 Soal)';
+
+      const tbody = document.getElementById('my-history-tbody');
+      if (myRecords.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400">Belum ada riwayat sesi tercatat.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = myRecords.map((v, idx) => `
+        <tr class="hover:bg-white/5 transition">
+          <td class="p-3.5">${idx + 1}</td>
+          <td class="p-3.5 font-bold text-white">${escapeHTML(v.name)}</td>
+          <td class="p-3.5 text-slate-300">${escapeHTML(v.school)}</td>
+          <td class="p-3.5 text-cyan-300">${escapeHTML(v.studentClass)}</td>
+          <td class="p-3.5 text-slate-400">${escapeHTML(v.visitTime)}</td>
+          <td class="p-3.5 text-center">
+            ${v.score !== null
+              ? `<span class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 font-extrabold border border-emerald-500/30">${v.score}</span>`
+              : `<span class="px-2.5 py-1 rounded-xl bg-slate-800 text-slate-400 text-xs">Belum Ujian</span>`}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function exportVisitorsCSV() {
+      const visitors = getVisitors();
+      if (visitors.length === 0) {
+        showToast('Belum ada data pengunjung untuk diekspor.', 'error');
+        return;
+      }
+
+      const headers = ['No', 'Nama Lengkap Siswa', 'Nama Sekolah', 'Kelas', 'Waktu Kunjungan', 'Skor Latihan ASAS'];
+      const rows = visitors.map((v, idx) => [
+        idx + 1,
+        `"${v.name.replace(/"/g, '""')}"`,
+        `"${v.school.replace(/"/g, '""')}"`,
+        `"${v.studentClass}"`,
+        `"${v.visitTime}"`,
+        v.score !== null ? v.score : 'Belum Mengerjakan'
+      ]);
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'laporan_gesit_muji_rahayu_lms.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('File CSV Laporan Siswa berhasil diunduh!', 'success');
+    }
+
+    // =========================================================================
+    // 9. MEDIA PERAGA 3D INTERAKTIF (THREE.JS) & PAPAN SKETSA
+    // =========================================================================
+    let threeInitialized = false;
+    let scene, camera, renderer, activeGroup;
+    let isDragging3D = false;
+    let prevMouse = { x: 0, y: 0 };
+
+    function initThreeJS() {
+      const container = document.getElementById('threejs-container');
+      if (!container || threeInitialized) return;
+      threeInitialized = true;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x050b18);
+
+      camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 4.5, 11);
+      camera.lookAt(0, 1, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+
+      // Pencahayaan
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+      scene.add(ambientLight);
+      const dirLight = new THREE.DirectionalLight(0xffd27d, 0.9);
+      dirLight.position.set(6, 10, 7);
+      scene.add(dirLight);
+
+      activeGroup = new THREE.Group();
+      scene.add(activeGroup);
+
+      build3DPerspektif();
+
+      // Kontrol Rotasi Mouse & Touch
+      const dom = renderer.domElement;
+      dom.addEventListener('mousedown', e => { isDragging3D = true; prevMouse = { x: e.clientX, y: e.clientY }; });
+      window.addEventListener('mouseup', () => { isDragging3D = false; });
+      dom.addEventListener('mousemove', e => {
+        if (!isDragging3D || !activeGroup) return;
+        activeGroup.rotation.y += (e.clientX - prevMouse.x) * 0.01;
+        activeGroup.rotation.x += (e.clientY - prevMouse.y) * 0.005;
+        prevMouse = { x: e.clientX, y: e.clientY };
+      });
+
+      dom.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) {
+          isDragging3D = true;
+          prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }
+      }, { passive: true });
+      dom.addEventListener('touchend', () => { isDragging3D = false; });
+      dom.addEventListener('touchmove', e => {
+        if (!isDragging3D || !activeGroup || e.touches.length !== 1) return;
+        activeGroup.rotation.y += (e.touches[0].clientX - prevMouse.x) * 0.01;
+        prevMouse = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (!container || !renderer) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+        if (!isDragging3D && activeGroup) {
+          activeGroup.rotation.y += 0.0035;
+        }
+        renderer.render(scene, camera);
+      }
+      animate3D();
+    }
+
+    function clear3DGroup() {
+      while (activeGroup.children.length > 0) {
+        activeGroup.remove(activeGroup.children[0]);
+      }
+      activeGroup.rotation.set(0, 0, 0);
+    }
+
+    function build3DPerspektif() {
+      clear3DGroup();
+      // Alas jalan
+      const roadGeo = new THREE.BoxGeometry(3.2, 0.15, 14);
+      const roadMat = new THREE.MeshStandardMaterial({ color: 0x1e293b });
+      const road = new THREE.Mesh(roadGeo, roadMat);
+      activeGroup.add(road);
+
+      // Deretan rumah dari dekat ke jauh (skala mengecil)
+      const colors = [0xff6b2c, 0x06b6d4, 0xffb800, 0x10b981];
+      for (let i = 0; i < 4; i++) {
+        const scale = 1 - i * 0.16;
+        const zPos = 4.2 - i * 3.1;
+
+        const houseGroup = new THREE.Group();
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(1.6, 1.4, 1.6),
+          new THREE.MeshStandardMaterial({ color: colors[i] })
+        );
+        body.position.y = 0.7;
+
+        const roof = new THREE.Mesh(
+          new THREE.ConeGeometry(1.3, 1.0, 4),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc })
+        );
+        roof.position.y = 1.9;
+        roof.rotation.y = Math.PI / 4;
+
+        houseGroup.add(body, roof);
+        houseGroup.scale.set(scale, scale, scale);
+        houseGroup.position.set(-2.6, 0, zPos);
+        activeGroup.add(houseGroup);
+      }
+    }
+
+    function build3DBotol() {
+      clear3DGroup();
+      // Vas / Tempat Pensil dari Botol Bekas
+      const vaseGeo = new THREE.CylinderGeometry(1.3, 1.2, 3.2, 32);
+      const vaseMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.3 });
+      const vase = new THREE.Mesh(vaseGeo, vaseMat);
+      vase.position.y = 1.6;
+      activeGroup.add(vase);
+
+      // Sabuk Hiasan
+      const band = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.34, 1.34, 0.5, 32),
+        new THREE.MeshStandardMaterial({ color: 0xffb800 })
+      );
+      band.position.y = 1.8;
+      activeGroup.add(band);
+
+      // Pensil-pensil di dalam
+      const pencilColors = [0xff6b2c, 0x10b981, 0xf43f5e];
+      pencilColors.forEach((col, i) => {
+        const pencil = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.16, 0.16, 3.8, 12),
+          new THREE.MeshStandardMaterial({ color: col })
+        );
+        pencil.position.set((i - 1) * 0.45, 2.5, 0);
+        pencil.rotation.z = (i - 1) * -0.15;
+        activeGroup.add(pencil);
+      });
+    }
+
+    function build3DGeometri() {
+      clear3DGroup();
+      const shapes = [
+        { geo: new THREE.BoxGeometry(1.7, 1.7, 1.7), color: 0xff6b2c, x: -2.6 },
+        { geo: new THREE.SphereGeometry(1.1, 28, 28), color: 0x06b6d4, x: 0 },
+        { geo: new THREE.ConeGeometry(1.1, 2.1, 24), color: 0xffb800, x: 2.6 }
+      ];
+      shapes.forEach(s => {
+        const mesh = new THREE.Mesh(s.geo, new THREE.MeshStandardMaterial({ color: s.color, roughness: 0.35 }));
+        mesh.position.set(s.x, 1.3, 0);
+        activeGroup.add(mesh);
+      });
+    }
+
+    function set3DScene(mode) {
+      initThreeJS();
+      ['perspektif', 'botol', 'geometri'].forEach(m => {
+        const b = document.getElementById('btn-3d-' + m);
+        b.className = m === mode
+          ? 'px-4 py-2 rounded-xl bg-cyan-500 text-navy-950 font-bold text-xs sm:text-sm transition'
+          : 'px-4 py-2 rounded-xl bg-navy-800 text-slate-200 hover:bg-navy-700 font-semibold text-xs sm:text-sm border border-white/10 transition';
+      });
+
+      const cap = document.getElementById('threejs-caption');
+      if (mode === 'perspektif') {
+        build3DPerspektif();
+        cap.innerHTML = `<span><i class="fa-solid fa-city text-amber-400 mr-1.5"></i><strong>Perspektif 3D:</strong> Objek rumah yang dekat tampak besar, semakin jauh tampak mengecil.</span><span class="text-[11px] text-slate-400">Seret untuk memutar 360°</span>`;
+      } else if (mode === 'botol') {
+        build3DBotol();
+        cap.innerHTML = `<span><i class="fa-solid fa-recycle text-emerald-400 mr-1.5"></i><strong>Kriya 3D Daur Ulang:</strong> Tempat pensil dari botol plastik bekas memiliki panjang, lebar, dan tinggi (volume).</span><span class="text-[11px] text-slate-400">Seret untuk memutar 360°</span>`;
+      } else {
+        build3DGeometri();
+        cap.innerHTML = `<span><i class="fa-solid fa-shapes text-cyan-400 mr-1.5"></i><strong>Bentuk Geometris & Gelap Terang:</strong> Sisi yang terkena cahaya tampak terang, sisi sebaliknya berbayang gelap.</span><span class="text-[11px] text-slate-400">Seret untuk memutar 360°</span>`;
+      }
+    }
+
+    // Papan Sketsa Digital
+    let sketchColor = '#94A3B8';
+    let sketchWidth = 2;
+    let isDrawing = false;
+
+    function resizeSketchCanvas() {
+      const canvas = document.getElementById('sketch-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+
+    function setBrush(color, width) {
+      sketchColor = color;
+      sketchWidth = width;
+    }
+
+    function clearSketchPad() {
+      const canvas = document.getElementById('sketch-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function saveSketchImage() {
+      const canvas = document.getElementById('sketch-canvas');
+      if (!canvas) return;
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = canvas.width;
+      exportCanvas.height = canvas.height;
+      const eCtx = exportCanvas.getContext('2d');
+      eCtx.fillStyle = '#050B18';
+      eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      eCtx.drawImage(canvas, 0, 0);
+
+      const link = document.createElement('a');
+      link.download = `sketsa_${(currentStudent?.name || 'siswa').toLowerCase().replace(/\s+/g, '_')}.png`;
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+      showToast('Gambar sketsa berhasil disimpan!', 'success');
+    }
+
+    function initSketchPad() {
+      const canvas = document.getElementById('sketch-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const startDraw = (e) => {
+        isDrawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      };
+
+      const draw = (e) => {
+        if (!isDrawing) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.strokeStyle = sketchColor;
+        ctx.lineWidth = sketchWidth;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      };
+
+      const endDraw = () => { isDrawing = false; };
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: true });
+      canvas.addEventListener('touchmove', draw, { passive: true });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    // =========================================================================
+    // 10. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.onload = function () {
+      populateSchoolSuggestions();
+      initSketchPad();
+
+      // Cek apakah ada sesi siswa yang masih aktif
+      try {
+        const savedSession = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION));
+        if (savedSession && savedSession.name && savedSession.school) {
+          currentStudent = savedSession;
+          enterDashboard();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    };
+  </script>
+</body>
+</html>
